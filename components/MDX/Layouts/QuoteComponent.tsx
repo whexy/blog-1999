@@ -27,7 +27,7 @@ const QuoteComponent = ({
 
         {/* Quote content with proper spacing */}
         <div className="relative mr-4 ml-8">
-          <blockquote className="text-base leading-relaxed font-medium tracking-wide text-neutral-800">
+          <blockquote className="text-ink-glass text-base leading-relaxed font-medium tracking-wide">
             {children}
           </blockquote>
 
@@ -39,29 +39,29 @@ const QuoteComponent = ({
 
         {/* Citation section */}
         {cite && (
-          <div className="relative mt-6 ml-8 border-l-2 border-neutral-200/50 pl-4">
+          <div className="border-rule/50 relative mt-6 ml-8 border-l-2 pl-4">
             {url ? (
               <a
                 href={url}
                 className="group block transition-all duration-200 hover:translate-x-1"
                 target="_blank"
                 rel="noopener noreferrer">
-                <div className="text-sm font-semibold text-neutral-600 transition-colors group-hover:text-neutral-800">
+                <div className="text-ink-subtle group-hover:text-ink-glass text-sm font-semibold transition-colors">
                   — {cite}
                 </div>
                 {subcite && (
-                  <div className="mt-0.5 text-sm text-neutral-500 transition-colors group-hover:text-neutral-600">
+                  <div className="text-ink-muted group-hover:text-ink-subtle mt-0.5 text-sm transition-colors">
                     {subcite}
                   </div>
                 )}
               </a>
             ) : (
               <div>
-                <div className="text-sm font-semibold text-neutral-600">
+                <div className="text-ink-subtle text-sm font-semibold">
                   — {cite}
                 </div>
                 {subcite && (
-                  <div className="mt-0.5 text-sm text-neutral-500">
+                  <div className="text-ink-muted mt-0.5 text-sm">
                     {subcite}
                   </div>
                 )}

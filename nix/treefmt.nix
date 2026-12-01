@@ -31,5 +31,7 @@ _: {
     "*.lock"
     "public/*"
     "data/blog/*"
+    # Copied verbatim from the frost skill; re-synced by copying.
+    "styles/frost/*"
   ];
 }

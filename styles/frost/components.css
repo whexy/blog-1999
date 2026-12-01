@@ -1,0 +1,464 @@
+/*
+ * Frost component classes. Reads only from tokens.css.
+ *
+ * They live in @layer components, so any Tailwind utility on the
+ * same element overrides them (`glass-card rounded-2xl p-4`).
+ * Promote an inline pattern here once it repeats three times.
+ *
+ * Extracted from www.whexy.com (whexy/blog-1999 styles/globals.css);
+ * same rendered values, with colors written as semantic tokens. The
+ * dark fixes, states and the components marked "(dashboard)" are the
+ * user's decisions, made ahead of the site; "(dashboard)" classes
+ * belong to dashboard mode only.
+ */
+
+/* Real utility so variants work: `group-hover:secondbg`. */
+@utility secondbg {
+  @apply bg-wash/90 border-black/10 backdrop-blur;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas;
+  }
+
+  ::selection {
+    @apply bg-accent dark:text-on-accent;
+  }
+
+  /* Every focusable element gets the accent ring, including rows and
+     links that carry no Frost class. */
+  :focus-visible {
+    @apply outline-accent outline-2 outline-offset-2;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    @apply accent-ink;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+}
+
+@keyframes frost-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@layer components {
+  /* ================= Surfaces ================= */
+
+  /* Frosted glass: the primary card. Padding is set per instance. */
+  .glass-card {
+    @apply relative overflow-hidden rounded-3xl border border-black/5 bg-white/30 shadow-sm shadow-black/5 backdrop-blur-md backdrop-saturate-150;
+  }
+
+  /* Translucent white page container (a list of entries).
+     Page-level surfaces go full-bleed square on mobile. */
+  .panel {
+    @apply rounded-3xl border border-white/20 bg-white/80 backdrop-blur-sm backdrop-saturate-150 max-sm:rounded-none;
+  }
+
+  /* Opaque reading surface. Glass is for chrome and cards; long-form
+     text always sits on paper. */
+  .paper {
+    @apply bg-white shadow-sm shadow-black/5 sm:rounded-3xl;
+  }
+
+  /* (dashboard) Two soft glows fixed behind the page, on <body>, so every
+     glass surface has color to frost. Content pages keep the flat
+     canvas. */
+  .canvas-glow {
+    @apply isolate min-h-screen;
+  }
+
+  .canvas-glow::before,
+  .canvas-glow::after {
+    content: "";
+    @apply pointer-events-none fixed -z-10 size-128 rounded-full bg-linear-to-r blur-3xl;
+  }
+
+  .canvas-glow::before {
+    @apply -top-32 -left-32 from-pink-500/15 to-orange-500/10;
+  }
+
+  .canvas-glow::after {
+    @apply top-40 -right-40 from-blue-500/10 to-purple-500/15;
+  }
+
+  /* ================= Card decorations =================
+     DOM order inside a card: tint, blobs, shine, then content in
+     `relative z-10`. */
+
+  /* Full-card gradient wash; color stops inline, opacity <= 40. */
+  .glass-tint {
+    @apply absolute inset-0 -z-10 bg-gradient-to-br;
+  }
+
+  /* Top-left light sweep. */
+  .glass-shine {
+    @apply absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60;
+  }
+
+  /* Blurred gradient circle; position, size, stops, blur inline. */
+  .glow-blob {
+    @apply absolute -z-10 rounded-full bg-gradient-to-r;
+  }
+
+  /* ================= Buttons ================= */
+
+  /* Translucent button for actions on glass. In dark, white is a
+     surface rather than a highlight, so the fill lightens with the
+     line tokens instead. */
+  .btn-glass {
+    @apply font-title focus-visible:outline-accent text-ink-glass dark:border-line-strong dark:bg-fill dark:hover:border-line-strong dark:hover:bg-line-strong flex cursor-pointer items-center gap-2 rounded-xl border border-white/30 bg-white/20 px-4 py-2 text-sm font-medium tracking-wide whitespace-nowrap backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] hover:border-white/50 hover:bg-white/40 focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  /* Solid ink button: the one primary action in a group. */
+  .btn-solid {
+    @apply bg-ink font-title text-on-ink focus-visible:outline-accent cursor-pointer rounded-xl border border-white/30 px-4 py-2 text-sm font-medium tracking-wide whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  /* (dashboard) The nav link as an in-page action: no surface until hover.
+     Icon-only: add `p-2`, an 18px icon, aria-label and title. */
+  .btn-ghost {
+    @apply font-title text-ink-soft hover:bg-fill hover:text-ink-strong focus-visible:outline-accent inline-flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium tracking-wide whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  /* (dashboard) Modifiers on btn-glass, btn-solid or btn-ghost. */
+  .btn-sm {
+    @apply rounded-lg px-3 py-1 text-xs;
+  }
+
+  .btn-danger {
+    @apply text-danger-ink;
+  }
+
+  .btn-solid.btn-danger {
+    @apply bg-danger text-on-hue;
+  }
+
+  /* (dashboard) Disabled: half opacity, no lift, no pointer. */
+  :is(.btn-glass, .btn-solid, .btn-ghost, .segmented-item, .switch):disabled {
+    @apply cursor-not-allowed opacity-50;
+    scale: none;
+  }
+
+  /* ================= Chat bubbles (iMessage style) ================= */
+
+  .bubble {
+    @apply relative max-w-xs overflow-hidden rounded-3xl bg-gradient-to-br px-4 py-3 text-base leading-snug shadow-md backdrop-blur-xl;
+  }
+
+  /* Tail */
+  .bubble::after {
+    content: "";
+    @apply absolute -bottom-0.5 h-3 w-3 bg-gradient-to-br;
+  }
+
+  .bubble a {
+    @apply underline transition-colors;
+  }
+
+  .bubble a::after {
+    content: "↗";
+    @apply ml-1 text-xs;
+  }
+
+  /* Outgoing (the author): blue, tail bottom-right. */
+  .bubble-me {
+    @apply text-on-hue rounded-br-md from-blue-500/90 to-blue-600/90;
+  }
+
+  .bubble-me::after {
+    @apply -right-0.5 rounded-br-md from-blue-500/90 to-blue-600/90;
+  }
+
+  /* blue-100 is a translucent tint in dark, so links there are white. */
+  .bubble-me a {
+    @apply hover:text-on-hue dark:text-on-hue/80 text-blue-100;
+  }
+
+  /* Incoming (the other voice): gray, tail bottom-left. */
+  .bubble-peer {
+    @apply text-ink-glass rounded-bl-md from-neutral-200/90 to-neutral-300/80;
+  }
+
+  .bubble-peer::after {
+    @apply -left-0.5 rounded-bl-md from-neutral-200/90 to-neutral-300/80;
+  }
+
+  .bubble-peer a {
+    @apply text-ink-subtle hover:text-ink-strong;
+  }
+
+  /* ================= Controls ================= */
+
+  /* 40px tile framing a 20px icon; gradient stops inline. */
+  .icon-tile {
+    @apply flex h-10 w-10 items-center justify-center rounded-xl backdrop-blur-sm;
+  }
+
+  /* iOS-style segmented control: black/5 track, raised active
+     segment. Links mark the current one with the active/idle classes;
+     buttons with aria-pressed. */
+  .segmented {
+    @apply relative flex rounded-lg bg-black/5 p-1;
+  }
+
+  .segmented-item {
+    @apply font-title focus-visible:outline-accent relative z-10 flex-shrink-0 cursor-pointer rounded-md px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .segmented-active,
+  .segmented-item[aria-pressed="true"] {
+    @apply text-ink-strong bg-raised shadow-sm;
+  }
+
+  .segmented-idle,
+  .segmented-item[aria-pressed="false"] {
+    @apply text-ink-subtle hover:text-ink-strong;
+  }
+
+  /* (dashboard) On/off, from the segmented control: a line-strong track
+     with a raised thumb; on fills the track with ink.
+     <button class="switch" role="switch" aria-checked="false"> */
+  .switch {
+    @apply bg-line-strong focus-visible:outline-accent relative h-5 w-9 flex-none cursor-pointer rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .switch::after {
+    content: "";
+    @apply absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow-sm transition-[translate] duration-200;
+  }
+
+  .switch[aria-checked="true"] {
+    @apply bg-ink;
+  }
+
+  .switch[aria-checked="true"]::after {
+    @apply translate-x-4;
+  }
+
+  /* Header navigation link. */
+  .nav-link {
+    @apply font-title focus-visible:outline-accent text-ink-soft hover:text-ink-strong text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  /* Pure black, as on the site; see open-questions.md ("Pure black
+     vs ink"). */
+  .nav-link-active {
+    @apply text-black;
+  }
+
+  /* ================= Chrome ================= */
+
+  /* Sticky blurred site header. */
+  .header-bar {
+    @apply sticky top-0 z-50 w-full bg-white/80 backdrop-blur-sm backdrop-saturate-150;
+  }
+
+  /* ================= Status (dashboard) =================
+     A status color marks state (healthy, near a limit, failed), never
+     identity or decoration. Text takes the -ink token. */
+
+  /* Short status label, from the delta chip. */
+  .badge {
+    @apply bg-fill text-ink-glass inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+
+  /* An identifier (model ID, pattern), from the inline code chip; may
+     hold a remove button. */
+  .chip {
+    @apply bg-fill text-ink-glass inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-xs;
+  }
+
+  .chip button {
+    @apply text-ink-muted hover:text-ink-strong cursor-pointer;
+  }
+
+  /* Page-wide message, a rounded-2xl card nested in the page. */
+  .notice {
+    @apply text-ink-glass rounded-2xl bg-white/50 px-4 py-3;
+  }
+
+  /* A notice floating above the page for a few seconds. */
+  .toast {
+    @apply fixed inset-x-4 bottom-6 z-60 mx-auto w-fit max-w-lg shadow-md backdrop-blur-md backdrop-saturate-150;
+  }
+
+  /* Status modifiers on badge, chip and notice. */
+  .status-ok {
+    @apply bg-ok/14 text-ok-ink;
+  }
+
+  .status-warn {
+    @apply bg-warn/16 text-warn-ink;
+  }
+
+  .status-danger {
+    @apply bg-danger/12 text-danger-ink;
+  }
+
+  /* Inline failure text under the thing that failed. */
+  .error-text {
+    @apply text-danger-ink m-0 whitespace-pre-wrap wrap-anywhere;
+  }
+
+  /* A list or table with nothing in it: one muted line in its place. */
+  .empty-state {
+    @apply text-ink-muted px-4 py-8 text-center;
+  }
+
+  /* ================= Forms (dashboard) ================= */
+
+  .field {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .field-label {
+    @apply font-title text-ink-soft text-sm font-medium;
+  }
+
+  /* Text input, select or textarea, from btn-glass: a translucent
+     rounded-xl field that turns more opaque on hover. */
+  .input {
+    @apply border-line-strong text-ink placeholder:text-ink-faint aria-invalid:border-danger focus-visible:outline-accent w-full rounded-xl border bg-white/60 px-3 py-2 text-sm transition-colors duration-150 hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  textarea.input {
+    @apply resize-y leading-relaxed;
+  }
+
+  /* ================= Data (dashboard) ================= */
+
+  /* Data table, on paper; headers in the TOC label style. Right-align
+     numeric cells with `text-right`. */
+  .data-table {
+    @apply w-full border-collapse tabular-nums;
+  }
+
+  .data-table th {
+    @apply text-ink-muted px-3 py-2 text-left text-xs font-semibold tracking-wide uppercase;
+  }
+
+  .data-table td {
+    @apply border-line border-t px-3 py-2.5 align-middle;
+  }
+
+  /* Meter: a share of a whole or of a limit. Width from --value (a
+     percentage); neutral total by default, a status class when the
+     share is a state (quota left, error rate). */
+  .meter {
+    @apply bg-fill block h-1.5 overflow-hidden rounded-full;
+  }
+
+  .meter-fill {
+    @apply bg-series-total block h-full w-(--value) rounded-full transition-[width] duration-200;
+  }
+
+  .meter-fill.status-ok {
+    @apply bg-ok;
+  }
+
+  .meter-fill.status-warn {
+    @apply bg-warn;
+  }
+
+  .meter-fill.status-danger {
+    @apply bg-danger;
+  }
+
+  /* ================= Overlays (dashboard) =================
+     Overlays that hold text or a form are opaque, from paper, so the
+     page cannot show through. */
+
+  /* Menu or suggestion list; position it on the page. */
+  .popover {
+    @apply border-line z-30 rounded-xl border bg-white p-1 shadow-md;
+  }
+
+  /* Dims and softens the page behind a dialog or drawer. */
+  .scrim {
+    @apply fixed inset-0 z-40 bg-neutral-950/20 backdrop-blur-xs;
+  }
+
+  /* Modal <dialog>, opened with showModal(). */
+  .dialog {
+    @apply text-ink m-auto max-h-[calc(100dvh-2rem)] w-full max-w-4xl rounded-3xl bg-white p-0 shadow-md backdrop:bg-neutral-950/20 backdrop:backdrop-blur-xs;
+  }
+
+  /* Side editor over a scrim. */
+  .drawer {
+    @apply border-line fixed inset-y-0 right-0 z-50 flex w-full max-w-lg flex-col border-l bg-white shadow-md focus:outline-none;
+  }
+
+  .drawer-head {
+    @apply px-6 pt-6 pb-3;
+  }
+
+  .drawer-body {
+    @apply flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-6 py-2;
+  }
+
+  .drawer-foot {
+    @apply border-line flex items-center gap-2 border-t px-6 py-4;
+  }
+
+  /* ================= Loading (dashboard) =================
+     Set aria-busy="true" on the page shell while data loads. The old
+     content stays, dimmed, and the control that asked spins its icon.
+     No skeletons, no blank page. */
+  .busy-fade {
+    @apply transition-opacity duration-200;
+  }
+
+  [aria-busy="true"] .busy-fade {
+    @apply opacity-55;
+  }
+
+  [aria-busy="true"] .busy-spin {
+    animation: frost-spin 0.9s linear infinite;
+  }
+}
+
+/* In dark, every prose block (prose-neutral on the article, plain
+   prose in a callout) reads the mirrored neutral ramp. Light keeps the
+   plugin's own palettes. Unlayered: the typography plugin writes into
+   the utilities layer, which a component layer cannot override. Code
+   blocks keep their own dark colors (pre). The attribute selector also
+   catches responsive forms such as `md:prose` in the callout. */
+[class*="prose"] {
+  @variant dark {
+    --tw-prose-body: var(--color-neutral-700);
+    --tw-prose-headings: var(--color-neutral-900);
+    --tw-prose-lead: var(--color-neutral-600);
+    --tw-prose-links: var(--color-neutral-900);
+    --tw-prose-bold: var(--color-neutral-900);
+    --tw-prose-counters: var(--color-neutral-500);
+    --tw-prose-bullets: var(--color-neutral-300);
+    --tw-prose-hr: var(--color-neutral-200);
+    --tw-prose-quotes: var(--color-neutral-900);
+    --tw-prose-quote-borders: var(--color-neutral-200);
+    --tw-prose-captions: var(--color-neutral-500);
+    --tw-prose-kbd: var(--color-neutral-900);
+    --tw-prose-kbd-shadows: color-mix(in oklab, var(--color-neutral-900) 10%, transparent);
+    --tw-prose-code: var(--color-neutral-900);
+    --tw-prose-th-borders: var(--color-neutral-300);
+    --tw-prose-td-borders: var(--color-neutral-200);
+  }
+}
+
+/* The highlighter fills the link with the rose on hover; in dark the
+   light text on it turns dark, as selected text does. */
+.prose a:hover {
+  @apply dark:text-on-accent;
+}

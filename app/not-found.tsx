@@ -4,7 +4,7 @@ import "../styles/globals.css";
 
 export default function NotFound() {
   return (
-    <div className="bg-white-readable flex min-h-screen items-center justify-center p-5">
+    <div className="bg-canvas flex min-h-screen items-center justify-center p-5">
       <div className="w-full max-w-4xl">
         {/* Terminal window */}
         <div className="mb-10 overflow-hidden rounded-lg border border-[#333] bg-[#1a1a1a] shadow-[0_4px_6px_rgba(0,0,0,0.3)]">
@@ -21,7 +21,7 @@ export default function NotFound() {
           </div>
 
           {/* Terminal content with AAV1Player */}
-          <div className="flex items-center justify-center bg-black p-3 sm:p-5">
+          <div className="flex items-center justify-center bg-[#000] p-3 sm:p-5">
             <div className="aspect-square w-full max-w-[40vh]">
               <AAV1Player url="/animation.aav1" fps={24} />
             </div>
@@ -30,18 +30,18 @@ export default function NotFound() {
 
         {/* 404 Message */}
         <div className="text-center">
-          <h1 className="text-black-readable mb-4 text-5xl font-bold sm:text-7xl">
+          <h1 className="text-ink mb-4 text-5xl font-bold sm:text-7xl">
             404
           </h1>
-          <p className="text-black-readable mb-2 text-xl sm:text-2xl">
+          <p className="text-ink mb-2 text-xl sm:text-2xl">
             Page Not Found
           </p>
-          <p className="mb-8 text-sm text-[#666] sm:text-base">
+          <p className="text-ink-subtle mb-8 text-sm sm:text-base">
             The page you&apos;re looking for doesn&apos;t exist.
           </p>
           <Link
             href="/"
-            className="bg-black-readable text-white-readable inline-block rounded-xl px-5 py-2.5 text-sm font-medium transition-opacity hover:opacity-90 sm:px-6 sm:py-3 sm:text-base">
+            className="btn-solid inline-block px-5 py-2.5 transition-opacity hover:opacity-90 sm:px-6 sm:py-3 sm:text-base">
             Return to Homepage
           </Link>
         </div>

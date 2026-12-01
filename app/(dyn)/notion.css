@@ -1,7 +1,8 @@
 /*
  * globals.css (imported by app/(dyn)/layout.tsx) already ships
- * Tailwind and the theme; @reference makes its utilities and
- * tokens available to @apply without emitting a second bundle.
+ * Tailwind and the Frost tokens; @reference makes its utilities,
+ * tokens and the dark variant available here without emitting a
+ * second bundle.
  */
 @reference "../../styles/globals.css";
 
@@ -13,6 +14,32 @@
     "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
     sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
     "Segoe UI Symbol", "Noto Color Emoji" !important;
+}
+
+/*
+ * In dark, Notion's neutral text and surfaces take Frost's mirrored
+ * ramp instead of the renderer's blue-gray palette, so the page sits
+ * on the same paper as the rest of the site. The doubled class beats
+ * react-notion-x's `.dark-mode`, and these apply from first paint,
+ * before hydration hands the renderer its `darkMode` prop.
+ */
+.notion.notion {
+  @variant dark {
+    --fg-color: var(--color-ink-soft);
+    --fg-color-0: var(--color-line-strong);
+    --fg-color-1: var(--color-line-strong);
+    --fg-color-2: var(--color-ink-faint);
+    --fg-color-3: var(--color-ink-muted);
+    --fg-color-4: var(--color-ink-strong);
+    --fg-color-5: var(--color-fill);
+    --fg-color-6: var(--color-ink-soft);
+    --fg-color-7: var(--color-ink-muted);
+    --fg-color-icon: var(--color-ink-soft);
+    --bg-color: var(--color-white);
+    --bg-color-0: var(--color-fill);
+    --bg-color-1: var(--color-wash);
+    --bg-color-2: var(--color-fill);
+  }
 }
 
 .notion-title,

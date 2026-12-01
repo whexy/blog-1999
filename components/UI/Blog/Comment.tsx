@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Giscus from "@giscus/react";
 import { track } from "@/lib/analytics";
+import { useColorScheme } from "@/lib/useColorScheme";
 
 /** What the giscus iframe posts to this page. */
 interface GiscusMessage {
@@ -12,6 +13,7 @@ interface GiscusMessage {
 }
 
 const Comment = ({ slug }: { slug: string }) => {
+  const scheme = useColorScheme();
   // giscus has no "commented" message, but with emitMetadata it
   // re-posts the discussion whenever it changes; a rise in the
   // top-level count while signed in is the reader's own comment.
@@ -51,6 +53,9 @@ const Comment = ({ slug }: { slug: string }) => {
         term={`posts/${slug}`}
         reactionsEnabled="0"
         emitMetadata="1"
+        // Transparent so the thread sits on the canvas, not on
+        // giscus's own blue-black panel.
+        theme={scheme === "dark" ? "transparent_dark" : "light"}
         loading="lazy"
       />
     </div>
