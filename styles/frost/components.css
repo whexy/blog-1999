@@ -23,7 +23,7 @@
   }
 
   ::selection {
-    @apply bg-accent dark:text-on-accent;
+    @apply bg-accent text-on-accent;
   }
 
   /* Every focusable element gets the accent ring, including rows and
@@ -158,12 +158,6 @@
     @apply relative max-w-xs overflow-hidden rounded-3xl bg-gradient-to-br px-4 py-3 text-base leading-snug shadow-md backdrop-blur-xl;
   }
 
-  /* Tail */
-  .bubble::after {
-    content: "";
-    @apply absolute -bottom-0.5 h-3 w-3 bg-gradient-to-br;
-  }
-
   .bubble a {
     @apply underline transition-colors;
   }
@@ -173,13 +167,9 @@
     @apply ml-1 text-xs;
   }
 
-  /* Outgoing (the author): blue, tail bottom-right. */
+  /* Outgoing (the author): blue, tucked corner bottom-right. */
   .bubble-me {
     @apply text-on-hue rounded-br-md from-blue-500/90 to-blue-600/90;
-  }
-
-  .bubble-me::after {
-    @apply -right-0.5 rounded-br-md from-blue-500/90 to-blue-600/90;
   }
 
   /* blue-100 is a translucent tint in dark, so links there are white. */
@@ -187,13 +177,9 @@
     @apply hover:text-on-hue dark:text-on-hue/80 text-blue-100;
   }
 
-  /* Incoming (the other voice): gray, tail bottom-left. */
+  /* Incoming (the other voice): gray, tucked corner bottom-left. */
   .bubble-peer {
     @apply text-ink-glass rounded-bl-md from-neutral-200/90 to-neutral-300/80;
-  }
-
-  .bubble-peer::after {
-    @apply -left-0.5 rounded-bl-md from-neutral-200/90 to-neutral-300/80;
   }
 
   .bubble-peer a {
@@ -457,8 +443,11 @@
   }
 }
 
-/* The highlighter fills the link with the rose on hover; in dark the
-   light text on it turns dark, as selected text does. */
-.prose a:hover {
-  @apply dark:text-on-accent;
+/* The highlighter fills a prose link with the rose on hover, so its
+   text turns on-accent, as selected text does. Scoped like the
+   typography plugin's own link styles: links in not-prose content
+   (embed cards, bubbles) keep their colors. */
+.prose
+  :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)):hover {
+  @apply text-on-accent;
 }

@@ -226,7 +226,12 @@
   --color-warn-ink: var(--color-amber-700);
   --color-danger-ink: var(--color-red-700);
 
-  /* Text on an accent fill: ::selection in dark, where text is light. */
+  /* The highlighter band under a prose link. Full rose in light; in
+   * dark the pastel band would outshine the near-white link text, so it
+   * drops to 35%. A hovered link still fills with the full accent. */
+  --color-accent-band: var(--color-highlight);
+
+  /* Text on an accent fill: selected text and a hovered prose link. */
   --color-on-accent: var(--color-neutral-950);
 }
 
@@ -295,6 +300,7 @@
     --color-red-200: color-mix(in oklab, var(--color-red-500) 75%, transparent);
     /* White is a surface here, not a highlight. */
     --color-raised: var(--color-neutral-200);
+    --color-accent-band: color-mix(in oklab, var(--color-highlight) 35%, transparent);
     --color-ok-ink: var(--color-emerald-300);
     --color-warn-ink: var(--color-amber-300);
     --color-danger-ink: var(--color-red-300);
