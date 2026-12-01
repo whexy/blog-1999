@@ -45,16 +45,16 @@ const WelcomeCard = ({ showButtons = true }: WelcomeCardProps) => {
           <div
             className={`flex flex-col ${showButtons ? "gap-4 md:order-1 md:gap-5" : "order-2 gap-1"}`}>
             <div
-              className={`text-black-readable flex flex-col ${showButtons ? "gap-2" : "gap-1"}`}>
+              className={`text-ink flex flex-col ${showButtons ? "gap-2" : "gap-1"}`}>
               {/* On post pages the post title is the page's h1. */}
               <NameTag
                 className={`font-title leading-tight font-bold tracking-tight ${showButtons ? "text-3xl sm:text-4xl" : "text-lg"}`}>
                 Wenxuan
               </NameTag>
               <p
-                className={`font-article text-black-readable/80 leading-relaxed ${showButtons ? "text-base sm:text-lg" : "text-sm"}`}>
+                className={`font-article text-ink/80 leading-relaxed ${showButtons ? "text-base sm:text-lg" : "text-sm"}`}>
                 CyberSecurity Researcher at{" "}
-                <span className="text-black-readable whitespace-nowrap">
+                <span className="text-ink whitespace-nowrap">
                   Northwestern University
                 </span>
               </p>

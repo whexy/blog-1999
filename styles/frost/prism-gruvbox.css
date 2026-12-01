@@ -9,7 +9,9 @@
 
 code[class*="language-"],
 pre[class*="language-"] {
-  color: #ebdbb2; /* fg1 */
+  /* fg1, the on-terminal token; the fallback keeps code readable when
+     tokens.css emits no variable for it. */
+  color: var(--color-on-terminal, #ebdbb2);
   font-family:
     var(--font-jetbrains), Inconsolata, Monaco, Consolas,
     "Courier New", Courier, monospace;
@@ -40,7 +42,7 @@ pre[class*="language-"] {
 
 :not(pre) > code[class*="language-"],
 pre[class*="language-"] {
-  background: #282828; /* bg0 */
+  background: var(--color-terminal, #282828); /* bg0 */
 }
 
 /* Inline code */

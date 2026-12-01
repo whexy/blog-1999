@@ -16,17 +16,11 @@ export default async function Page() {
   } catch (error) {
     console.error("Failed to fetch Notion root page:", error);
     return (
-      <p className="font-title px-4 py-16 text-center text-neutral-600">
+      <p className="font-title text-ink-subtle px-4 py-16 text-center">
         This page is temporarily unavailable. Please try again later.
       </p>
     );
   }
 
-  return (
-    <NotionRenderer
-      darkMode={false}
-      fullPage={true}
-      recordMap={recordMap}
-    />
-  );
+  return <NotionRenderer fullPage={true} recordMap={recordMap} />;
 }

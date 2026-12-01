@@ -2,6 +2,7 @@
 import { NotionRenderer } from "react-notion-x";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useColorScheme } from "@/lib/useColorScheme";
 
 const Code = dynamic(() =>
   import("react-notion-x/build/third-party/code").then(m => m.Code),
@@ -65,11 +66,16 @@ const NotionPageLink = ({
   </Link>
 );
 
-type RenderProps = React.ComponentProps<typeof NotionRenderer>;
+type RenderProps = Omit<
+  React.ComponentProps<typeof NotionRenderer>,
+  "darkMode"
+>;
 
 export default function NotionClientRenderer(props: RenderProps) {
+  const darkMode = useColorScheme() === "dark";
   return (
     <NotionRenderer
+      darkMode={darkMode}
       mapPageUrl={pageId => `/dyn/${pageId}`}
       forceCustomImages={true}
       components={{

@@ -2,7 +2,7 @@
 // warnings. Separate from eslint.config.mjs so the audit cannot fail CI.
 // Run with: pnpm run lint:tailwind
 //
-// Rules are scoped to what the Frost design language (DESIGN.md) actually
+// Rules are scoped to what the Frost design language (styles/frost/) actually
 // enforces. The exclusions below are deliberate, not deferred work.
 import tseslint from "typescript-eslint";
 import { plugin as shadcn } from "@shadcn/lint";
@@ -32,7 +32,7 @@ export default tseslint.config(
     linterOptions: { reportUnusedDisableDirectives: "off" },
     settings: {
       shadcn: {
-        note: "See DESIGN.md for the Frost design language.",
+        note: "See the Design rules (Frost) section of AGENTS.md.",
       },
     },
     rules: {
@@ -64,7 +64,7 @@ export default tseslint.config(
     // glass-tint / glow-blob decorative gradients. The theme declares four
     // colours, so multi-hue blooms have no token equivalent by design.
     files: [
-      "app/(root)/error.tsx",
+      "app/(root)/[lang]/error.tsx",
       "components/UI/Homepage/WelcomeCard.tsx",
       "components/UI/Blog/Series.tsx",
     ],

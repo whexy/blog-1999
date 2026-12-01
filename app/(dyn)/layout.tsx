@@ -16,7 +16,7 @@ export default function RootLayout({
       <body>
         <Analytics />
         <Header />
-        <main className="text-black-readable min-h-[80vh] bg-white">
+        <main className="text-ink min-h-[80vh] bg-white">
           <div className="mx-auto box-border flex w-full max-w-175 flex-col">
             {children}
           </div>

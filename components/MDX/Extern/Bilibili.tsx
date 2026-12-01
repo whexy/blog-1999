@@ -37,9 +37,9 @@ const Bilibili = async ({ bvid }: BilibiliProps) => {
         </>
       ) : (
         <div className="flex items-center space-x-4 p-4">
-          <div className="flex h-15 w-15 flex-none items-center justify-center rounded-full bg-neutral-200">
+          <div className="bg-placeholder flex h-15 w-15 flex-none items-center justify-center rounded-full">
             <svg
-              className="h-7 w-7 text-neutral-400"
+              className="text-ink-faint h-7 w-7"
               fill="currentColor"
               viewBox="0 0 24 24"
               aria-hidden="true">
@@ -51,7 +51,7 @@ const Bilibili = async ({ bvid }: BilibiliProps) => {
               Bilibili video{" "}
               <span className="font-semibold">{bvid}</span>
             </p>
-            <p className="text-sm text-neutral-500">
+            <p className="text-ink-muted text-sm">
               Video information unavailable &middot; watch on
               bilibili.com
             </p>

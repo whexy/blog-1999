@@ -42,7 +42,7 @@ const Series = ({
           <div className="icon-tile bg-gradient-to-br from-red-500/20 to-orange-500/20">
             <BookOpenIcon className="h-5 w-5 text-red-700" />
           </div>
-          <h3 className="font-title text-lg font-semibold text-neutral-800">
+          <h3 className="font-title text-ink-glass text-lg font-semibold">
             {series}
           </h3>
         </div>
@@ -69,16 +69,16 @@ const Series = ({
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-sm font-medium transition-all ${
                     isActive
-                      ? "bg-gradient-to-br from-red-500 to-orange-600 text-white shadow-md"
-                      : "bg-white/30 text-neutral-600 group-hover:bg-white/50"
+                      ? "text-on-hue bg-gradient-to-br from-red-500 to-orange-600 shadow-md"
+                      : "text-ink-subtle bg-white/30 group-hover:bg-white/50"
                   }`}>
                   {index + 1}
                 </span>
                 <span
                   className={`text-sm leading-tight ${
                     isActive
-                      ? "font-semibold text-neutral-900"
-                      : "text-neutral-700 group-hover:text-neutral-900"
+                      ? "text-ink-strong font-semibold"
+                      : "text-ink-soft group-hover:text-ink-strong"
                   }`}>
                   {title}
                 </span>

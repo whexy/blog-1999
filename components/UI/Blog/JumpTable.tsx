@@ -93,10 +93,10 @@ export default function JumpTable({ headings }: JumpTableProps) {
     <nav
       aria-label="Table of contents"
       className="fixed top-32 right-[max(1.5rem,calc((100vw-720px)/2-15rem))] z-10 hidden max-h-[70vh] w-56 overflow-y-auto font-sans xl:block">
-      <p className="text-black-readable/40 mb-3 text-xs font-semibold tracking-wide uppercase">
+      <p className="text-ink/40 mb-3 text-xs font-semibold tracking-wide uppercase">
         On this page
       </p>
-      <ul className="space-y-1 border-l border-neutral-200">
+      <ul className="border-rule space-y-1 border-l">
         {headings.map(h => {
           const active = h.id === activeId;
           return (
@@ -109,7 +109,7 @@ export default function JumpTable({ headings }: JumpTableProps) {
                   h.depth === 3 ? "pl-7" : "pl-4",
                   active
                     ? "border-[#d99] font-medium text-[#b66]"
-                    : "border-transparent text-neutral-500 hover:text-neutral-900",
+                    : "text-ink-muted hover:text-ink-strong border-transparent",
                 ].join(" ")}>
                 {h.text}
               </a>

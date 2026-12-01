@@ -32,13 +32,7 @@ export default async function Page({ params }: PageProps) {
   const recordMap = await loadPage(pageId);
   if (!recordMap) notFound();
 
-  return (
-    <NotionRenderer
-      darkMode={false}
-      fullPage={true}
-      recordMap={recordMap}
-    />
-  );
+  return <NotionRenderer fullPage={true} recordMap={recordMap} />;
 }
 
 export async function generateMetadata({

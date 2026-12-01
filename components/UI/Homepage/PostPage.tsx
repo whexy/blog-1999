@@ -44,7 +44,7 @@ const PostCard = ({
     <div className="flex w-full flex-col gap-2.5 text-black">
       <Link href={url} className="group">
         <div className="group-hover:secondbg -m-4 rounded-2xl p-4 transition-all duration-300">
-          <h3 className="font-title text-lg leading-snug font-bold tracking-tight transition-colors duration-200 group-hover:text-neutral-800 sm:text-xl">
+          <h3 className="font-title group-hover:text-ink-glass text-lg leading-snug font-bold tracking-tight transition-colors duration-200 sm:text-xl">
             {title}
           </h3>
           {showSummary && summary && (

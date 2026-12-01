@@ -5,7 +5,7 @@ type CodeComponentProps = ComponentPropsWithoutRef<"pre">;
 /**
  * `<pre>` override. Forwards every attribute (notably rehype-prism's
  * `className="language-*"`, which the Prism theme keys on). The
- * wrapper lets globals.css square off the top corners when a
+ * wrapper lets styles/frost/code.css square off the top corners when a
  * `.rehype-code-title` precedes the block; it is a class, not an id,
  * because a post contains many code blocks.
  */

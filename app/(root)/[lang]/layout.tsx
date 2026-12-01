@@ -1,5 +1,5 @@
 import "../../../styles/globals.css";
-import "../../../styles/prism/prism-dark.css";
+import "../../../styles/frost/prism-gruvbox.css";
 import "../../../styles/katex/katex.css";
 import React from "react";
 import Header from "@/components/UI/Website/Header";
@@ -30,7 +30,7 @@ export default async function RootLayout({
       <body>
         <Analytics />
         <Header lang={lang} />
-        <main className="bg-white-readable text-black-readable min-h-[80vh]">
+        <main className="bg-canvas text-ink min-h-[80vh]">
           <div className="max-w-content mx-auto box-border flex w-full flex-col px-0 py-4 sm:px-4 sm:py-10">
             {children}
           </div>

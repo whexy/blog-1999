@@ -54,9 +54,9 @@ const GithubRepo = async ({ repo }: GithubRepoProps) => {
                 width={60}
               />
             ) : (
-              <div className="flex h-15 w-15 items-center justify-center overflow-hidden rounded-full bg-neutral-200">
+              <div className="bg-placeholder flex h-15 w-15 items-center justify-center overflow-hidden rounded-full">
                 <svg
-                  className="h-8 w-8 text-neutral-400"
+                  className="text-ink-faint h-8 w-8"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                   aria-hidden="true">
@@ -80,14 +80,14 @@ const GithubRepo = async ({ repo }: GithubRepoProps) => {
                   <p className="text-sm">{info.description}</p>
                 )
               ) : (
-                <p className="text-sm text-neutral-500">
+                <p className="text-ink-muted text-sm">
                   Repository information unavailable
                 </p>
               )}
             </div>
             <div
               className={`flex space-x-4 text-sm ${
-                available ? "" : "text-neutral-400"
+                available ? "" : "text-ink-faint"
               }`}>
               {stats.map(({ Icon, label, value }) => (
                 <div
