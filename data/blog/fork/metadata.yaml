@@ -1,0 +1,15 @@
+publishDate: 2021-11-04
+cat: System
+image: pics/46ktn0.jpg
+en:
+  title: 'Stop Forkin'' Around: Faster Creating of Large Processes on Linux'
+  summary: >-
+    Forking is how a process in Linux is created. Even though the fork has been
+    improved over the years to use the COW (copy-on-write) semantics, it still has
+    to copy a certain amount of data from parent to child. Some students in the lab
+    are working with a fuzzing machine, and they encounter some problems...
+zh:
+  title: 别闹了Fork：在 Linux 上快速创建大型进程
+  summary: >-
+    Forking 是在 Linux 中创建进程的方式。尽管多年来 fork 已经改进到使用
+    COW（写时复制）语义，它仍然必须从父进程向子进程复制一定数量的数据。实验室的一些学生在使用模糊测试机器时遇到了一些问题...

@@ -45,7 +45,6 @@ package-lock.json
 
 /tools
 .vscode
-/data/blog/images
 .vercel
 
 # TypeScript incremental build cache
@@ -61,3 +60,6 @@ result-*
 
 # git-hooks.nix
 /.pre-commit-config.yaml
+
+# Generated from data/blog/*/pics during production builds
+/public/post-pictures/

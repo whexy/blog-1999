@@ -1,0 +1,19 @@
+publishDate: 2022-02-03
+cat: Blog System
+image: pics/title.png
+featured: true
+en:
+  title: Building Your Own Blog System
+  summary: >-
+    In 2014, I registered this domain to build a personal blog. I've used WordPress,
+    Hexo, Hugo, and other blog systems. Last year, on a whim, I decided to DIY one.
+    After six months of iteration and updates, I received positive feedback from
+    many friends. This article mainly introduces the experience summarized during
+    the development of this blog system.
+  series: Blog Development Diary
+zh:
+  title: 构建自己的博客系统
+  summary: >-
+    2014 年，我注册了这个域名用来自建博客发表文章，相继用过了 WordPress，Hexo，Hugo 等等博客系统。去年突发奇想，想要 DIY
+    一个。迭代更新了半年时间，收到了不少朋友的好评。本文主要介绍一下这个博客系统开发过程中总结的经验。
+  series: 博客搭建手记

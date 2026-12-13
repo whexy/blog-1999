@@ -1,6 +1,7 @@
 import "../../styles/globals.css";
 import "./notion.css";
 import React from "react";
+import Footer from "@/components/UI/Website/Footer";
 import Header from "@/components/UI/Website/Header";
 import Analytics from "@/components/Scripts/Analytics";
 import { fontVariables } from "@/lib/fonts";
@@ -21,6 +22,7 @@ export default function RootLayout({
             {children}
           </div>
         </main>
+        <Footer lang="en" />
       </body>
     </html>
   );

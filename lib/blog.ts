@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
-import type { Language } from "@/lib/site";
+import { CORE_SCHEMA, load } from "js-yaml";
+import { locales, type Language } from "@/lib/site";
 
 export type { Language } from "@/lib/site";
 
@@ -9,10 +10,11 @@ export type Metadata = {
   summary: string;
   /** Publish instant as an ISO-8601 string (for sorting, feeds). */
   publishDate: string;
-  /** Calendar date from the frontmatter (`YYYY-MM-DD`). */
+  /** Calendar date from metadata.yaml (`YYYY-MM-DD`). */
   date: string;
   lang: Language;
   series?: string;
+  featured: boolean;
 };
 
 export type BlogPost = {
@@ -25,7 +27,7 @@ const blogPostDir = "data/blog";
 const isProduction = process.env.NODE_ENV === "production";
 
 /**
- * Turn a frontmatter date (`YYYY-MM-DD`) into a publish instant.
+ * Turn a calendar date (`YYYY-MM-DD`) into a publish instant.
  *
  * Posts before 2022 were written in Beijing (UTC+8) and are pinned
  * to local midnight there. Later posts were written in Chicago; they
@@ -43,81 +45,76 @@ function parseDate(dateString: string, file: string): string {
   const year = Number(m[1]);
   const time = year < 2022 ? "T00:00:00+08:00" : "T12:00:00-06:00";
   const instant = new Date(`${dateString}${time}`);
-  if (isNaN(instant.getTime())) {
+  if (
+    isNaN(instant.getTime()) ||
+    new Date(dateString).toISOString().slice(0, 10) !== dateString
+  ) {
     throw new Error(`Invalid publishDate "${dateString}" in ${file}`);
   }
   return instant.toISOString();
 }
 
-/** Split a raw post into frontmatter key/values and content. */
-function parseFrontMatter(
-  raw: string,
-  file: string,
-): { fields: Record<string, string>; content: string } {
-  const fm = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
-  const m = fm.exec(raw);
-  if (!m) {
-    throw new Error(`Missing frontmatter block in ${file}`);
-  }
-  const content = raw.slice(m[0].length).trim();
-
-  const fields: Record<string, string> = {};
-  for (const line of m[1].split(/\r?\n/)) {
-    const idx = line.indexOf(":");
-    if (idx === -1) continue;
-    const key = line.slice(0, idx).trim();
-    const value = line
-      .slice(idx + 1)
-      .trim()
-      .replace(/^(['"])(.*)\1$/, "$2");
-    if (key) fields[key] = value;
-  }
-
-  return { fields, content };
+interface Translation {
+  title: string;
+  summary: string;
+  series?: string;
 }
 
-/** Parse filename into slug and optional language suffix. */
-function parseFilename(file: string): {
-  slug: string;
-  langFromName?: Language;
-} {
-  const base = path.parse(file).name; // drops .mdx
-  const m = /^(.+)\.(en|zh)$/.exec(base);
-  return m
-    ? { slug: m[1], langFromName: m[2] as Language }
-    : { slug: base, langFromName: undefined };
-}
+type PostMetadata = {
+  publishDate: string;
+  featured?: boolean;
+} & Partial<Record<Language, Translation>>;
 
-function parsePost(dir: string, file: string): BlogPost {
-  const raw = fs.readFileSync(path.join(dir, file), "utf-8");
-  const { fields, content } = parseFrontMatter(raw, file);
-  const { slug, langFromName } = parseFilename(file);
+function readPost(dir: string, slug: string): BlogPost[] {
+  const folder = path.join(dir, slug);
+  const file = path.join(folder, "metadata.yaml");
+  let meta: PostMetadata;
+  try {
+    // Keep date-only scalars as calendar strings until parseDate applies the post's timezone.
+    meta = load(fs.readFileSync(file, "utf8"), {
+      schema: CORE_SCHEMA,
+      filename: file,
+    });
+  } catch (error) {
+    throw new Error(`Cannot read ${file}`, { cause: error });
+  }
 
-  for (const key of ["title", "summary", "publishDate"]) {
-    if (!fields[key]) {
-      throw new Error(
-        `Missing required frontmatter field "${key}" in ${file}`,
-      );
+  const publishDate = parseDate(meta?.publishDate, file);
+  if (
+    meta.featured !== undefined &&
+    typeof meta.featured !== "boolean"
+  ) {
+    throw new Error(`Expected a boolean for featured in ${file}`);
+  }
+  const posts: BlogPost[] = [];
+  for (const lang of locales) {
+    const translation = meta[lang];
+    const body = path.join(folder, `${lang}.md`);
+    if (!translation && !fs.existsSync(body)) continue;
+    if (
+      typeof translation?.title !== "string" ||
+      !translation.title.trim() ||
+      typeof translation.summary !== "string" ||
+      !translation.summary.trim()
+    ) {
+      throw new Error(`Missing ${lang} title or summary in ${file}`);
     }
+    const content = fs.readFileSync(body, "utf8").trim();
+    if (!content) throw new Error(`Empty post: ${body}`);
+    posts.push({
+      slug,
+      metadata: {
+        ...translation,
+        lang,
+        publishDate,
+        date: meta.publishDate,
+        featured: meta.featured === true,
+      },
+      content,
+    });
   }
-
-  const langField =
-    fields.lang === "en" || fields.lang === "zh"
-      ? fields.lang
-      : undefined;
-  // filename suffix can supply lang
-  const lang: Language = langField ?? langFromName ?? "en";
-
-  const metadata: Metadata = {
-    title: fields.title,
-    summary: fields.summary,
-    publishDate: parseDate(fields.publishDate, file),
-    date: fields.publishDate,
-    lang,
-    ...(fields.series ? { series: fields.series } : {}),
-  };
-
-  return { slug, metadata, content };
+  if (!posts.length) throw new Error(`No translations in ${file}`);
+  return posts;
 }
 
 /** Newest first; ties broken by slug, then language. */
@@ -129,49 +126,27 @@ function comparePosts(a: BlogPost, b: BlogPost): number {
   );
 }
 
-let cache:
-  | {
-      posts: BlogPost[];
-      version: number;
-    }
-  | undefined;
-
-/**
- * Cheap change detector for development: the latest mtime across
- * the directory itself (add/remove/rename) and every post file.
- */
-function getDirVersion(dir: string): number {
-  let latest = fs.statSync(dir).mtimeMs;
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (!e.isFile() || !e.name.endsWith(".mdx")) continue;
-    const stat = fs.statSync(path.join(dir, e.name));
-    latest = Math.max(latest, stat.mtimeMs);
-  }
-  return latest;
-}
+let cache: BlogPost[] | undefined;
 
 export function clearBlogCache(): void {
   cache = undefined;
 }
 
-export const getAllBlogPosts = (): BlogPost[] => {
+export function getAllBlogPosts(): BlogPost[] {
+  if (cache) return cache;
   const dir = path.join(process.cwd(), blogPostDir);
-
-  // Content is immutable in production builds; only re-check the
-  // file system during development.
-  if (cache && isProduction) return cache.posts;
-  const version = isProduction ? 0 : getDirVersion(dir);
-  if (cache && cache.version === version) return cache.posts;
-
-  const posts: BlogPost[] = fs
+  const posts = fs
     .readdirSync(dir, { withFileTypes: true })
-    .filter(e => e.isFile() && e.name.endsWith(".mdx"))
-    .map(e => parsePost(dir, e.name))
+    .filter(
+      entry => entry.isDirectory() && !entry.name.startsWith("."),
+    )
+    .flatMap(entry => readPost(dir, entry.name))
     .sort(comparePosts);
 
-  cache = { posts, version };
+  // Nested edits do not update the parent directory's mtime.
+  if (isProduction) cache = posts;
   return posts;
-};
+}
 
 /**
  * Find a post by slug, preferring the requested language and falling

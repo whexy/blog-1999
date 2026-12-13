@@ -1,0 +1,10 @@
+publishDate: 2021-09-05
+cat: Rust
+en:
+  title: Asynchronous Mutex
+  summary: >-
+    Asynchronous programs can also be applied on multi-thread system through thread
+    pool. However, using mutex in it might be a problem.
+zh:
+  title: 异步互斥锁
+  summary: 异步程序也可以通过线程池应用于多线程系统。然而，在其中使用互斥锁可能会出现问题。
