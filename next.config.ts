@@ -1,14 +1,56 @@
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  rmSync,
+} from "node:fs";
+import { join } from "node:path";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import type { NextConfig } from "next";
 
+import { pictureDir, pictureType } from "./lib/postPictures";
 import legacyImages from "./data/legacy-images.json";
+
+// Vercel packages prerendered route bodies as cache entries, including
+// large photos that belong in static storage.
+function publishPictures() {
+  const output = "public/post-pictures";
+  rmSync(output, { recursive: true, force: true });
+  for (const slug of readdirSync("data/blog")) {
+    const dir = pictureDir(slug);
+    if (!existsSync(dir)) continue;
+    mkdirSync(join(output, slug), { recursive: true });
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isFile() && pictureType(entry.name)) {
+        copyFileSync(
+          join(dir, entry.name),
+          join(output, slug, entry.name),
+        );
+      }
+    }
+  }
+}
 
 const config: NextConfig = {
   // Keep previously published image URLs working after the folder migration.
   async rewrites() {
-    return Object.entries(legacyImages).map(([from, to]) => ({
-      source: encodeURI(`/${from}`),
-      destination: encodeURI(`/${to}`),
-    }));
+    return {
+      beforeFiles: Object.entries(legacyImages).map(([from, to]) => ({
+        source: encodeURI(`/${from}`),
+        destination: encodeURI(`/${to}`),
+      })),
+      afterFiles:
+        process.env.NODE_ENV === "development"
+          ? []
+          : [
+              {
+                source: "/images/:slug/:file",
+                destination: "/post-pictures/:slug/:file",
+              },
+            ],
+      fallback: [],
+    };
   },
   reactStrictMode: true,
   images: {
@@ -26,4 +68,7 @@ const config: NextConfig = {
   },
 };
 
-export default config;
+export default function nextConfig(phase: string) {
+  if (phase === PHASE_PRODUCTION_BUILD) publishPictures();
+  return config;
+}

@@ -1,5 +1,19 @@
 import path from "node:path";
 
+const types = new Map([
+  [".png", "image/png"],
+  [".jpg", "image/jpeg"],
+  [".jpeg", "image/jpeg"],
+  [".webp", "image/webp"],
+  [".svg", "image/svg+xml"],
+  [".gif", "image/gif"],
+  [".avif", "image/avif"],
+]);
+
+export function pictureType(file: string) {
+  return types.get(path.extname(file).toLowerCase());
+}
+
 export function pictureDir(slug: string) {
   return path.join(
     /* turbopackIgnore: true */ process.cwd(),
