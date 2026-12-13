@@ -1,0 +1,14 @@
+publishDate: 2021-08-16
+cat: M1 (Apple Silicon)
+en:
+  title: Using QEMU to run Linux images on M1 Macbook
+  summary: >-
+    As a student who is fond of system programming, I always want to develop Linux
+    kernel directly on the M1 Macbook without nested VMs. This blog is a set-up
+    Coding of the developing environment. The target is to run a  Linux kernel in
+    the QEMU on macOS with Apple Silicon.
+zh:
+  title: 使用 QEMU 在 M1 Macbook 上运行 Linux 镜像
+  summary: >-
+    作为一名喜欢系统编程的学生，我一直想在 M1 Macbook 上直接开发 Linux 内核，而不需要嵌套虚拟机。这篇博客是开发环境的搭建指南。目标是在搭载
+    Apple Silicon 的 macOS 上的 QEMU 中运行 Linux 内核。

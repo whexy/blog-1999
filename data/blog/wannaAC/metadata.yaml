@@ -1,0 +1,11 @@
+publishDate: 2019-09-26
+cat: Projects
+en:
+  title: Building a Super Simple OpenJudge in Two Nights
+  summary: >-
+    At the beginning of sophomore year, to serve the vast number of students
+    suffering from the Data Structures and Algorithms course, I wrote a debugging
+    platform. The code is a mess, but the product concept is still good.
+zh:
+  title: 用两个晚上做超简易 OpenJudge
+  summary: 大二刚开学，为了服务广大深受数据结构与算法课程折磨的同学。写了一个帮助 debug 的平台。代码一塌糊涂，不过产品思路还是不错的。

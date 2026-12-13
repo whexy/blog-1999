@@ -1,0 +1,11 @@
+publishDate: 2020-02-27
+cat: Misc
+en:
+  title: Sakai and Local Folder Synchronization
+  summary: >-
+    The Sakai system that school teachers often use to publish courseware and
+    assignments also supports WebDAV protocol. By configuring local WebDAV services,
+    you can easily download course resources, saving time and effort.
+zh:
+  title: Sakai 和本地文件夹同步
+  summary: 学校老师经常用来发布课件和作业的 Sakai 系统竟也支持使用 WebDAV 协议。通过配置本地的 WebDAV 服务，就能轻松下载课程资源，省时省力。

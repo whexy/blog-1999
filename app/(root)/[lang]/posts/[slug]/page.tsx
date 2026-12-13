@@ -5,7 +5,7 @@ import {
   getAvailableLanguages,
   getBlogPost,
 } from "@/lib/blog";
-import { isLocale, postPath } from "@/lib/site";
+import { feedTypes, isLocale, postPath } from "@/lib/site";
 import { compile, run } from "@mdx-js/mdx";
 import * as runtime from "react/jsx-runtime";
 
@@ -26,7 +26,8 @@ interface PageProps {
 
 export default async function LanguagePost({ params }: PageProps) {
   const { lang, slug } = await params;
-  const post = isLocale(lang) ? getBlogPost(slug, lang) : undefined;
+  if (!isLocale(lang)) notFound();
+  const post = getBlogPost(slug, lang);
   if (!post) notFound();
 
   // Compile and render MDX content
@@ -47,7 +48,7 @@ export default async function LanguagePost({ params }: PageProps) {
 
   const { default: MDXContent } = await run(compiled, runtime);
 
-  return <MDXContent components={createMDXComponents()} />;
+  return <MDXContent components={createMDXComponents(slug)} />;
 }
 
 // Every slug is generated for both languages (the parent layout
@@ -61,7 +62,8 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { lang, slug } = await params;
-  const post = isLocale(lang) ? getBlogPost(slug, lang) : undefined;
+  if (!isLocale(lang)) notFound();
+  const post = getBlogPost(slug, lang);
   if (!post) notFound();
 
   const languages = Object.fromEntries(
@@ -72,6 +74,7 @@ export async function generateMetadata({
     title: post.metadata.title,
     description: post.metadata.summary,
     alternates: {
+      types: feedTypes(lang),
       canonical: postPath(post.metadata.lang, slug),
       languages,
     },
@@ -91,5 +94,3 @@ export async function generateMetadata({
     },
   };
 }
-
-export const dynamicParams = false;

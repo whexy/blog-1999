@@ -244,9 +244,10 @@ export function getBlogPost(slug: string): BlogPost | undefined {
 
 ### MDX Blog Posts
 
-- Location: `data/blog/*.mdx`
-- Frontmatter: `title`, `summary`, `publishDate`, `lang` (en|zh), `series`
-- Filename pattern: `slug.mdx` or `slug.en.mdx` / `slug.zh.mdx`
+- Each `data/blog/<slug>/` directory holds one post.
+- Put shared `publishDate`, optional `featured`, and localized `en` / `zh` entries (title, summary, optional series) in `metadata.yaml`.
+- Write each available translation in `en.md` or `zh.md` without frontmatter. Both support MDX components.
+- Store local images and diagrams in the post's `pics/` directory and reference them as `pics/name.png`.
 - Access via `lib/blog.ts`: `getAllBlogPosts()`, `getBlogPost(slug, lang)`
 
 ### Notion Integration

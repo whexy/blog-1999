@@ -2,6 +2,7 @@ import "../../../styles/globals.css";
 import "../../../styles/frost/prism-gruvbox.css";
 import "../../../styles/katex/katex.css";
 import React from "react";
+import Footer from "@/components/UI/Website/Footer";
 import Header from "@/components/UI/Website/Header";
 import Analytics from "@/components/Scripts/Analytics";
 import { fontVariables } from "@/lib/fonts";
@@ -35,6 +36,7 @@ export default async function RootLayout({
             {children}
           </div>
         </main>
+        <Footer lang={lang} />
       </body>
     </html>
   );
@@ -43,8 +45,6 @@ export default async function RootLayout({
 export function generateStaticParams() {
   return locales.map(lang => ({ lang }));
 }
-
-export const dynamicParams = false;
 
 export const metadata = baseMetadata;
 

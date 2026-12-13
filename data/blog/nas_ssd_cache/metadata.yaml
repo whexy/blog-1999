@@ -1,0 +1,12 @@
+publishDate: 2023-07-27
+cat: Internet
+en:
+  title: Can SSD Cache Improve Synology NAS Write Speeds?
+  summary: >-
+    TL;DR: The bottleneck for write speeds is usually the network, not the hard
+    drive.
+  series: Synology NAS Troubleshooting
+zh:
+  title: SSD 缓存能否提升群晖 NAS 的写入速度
+  summary: 'TL;DR: 写入速度的瓶颈通常是网络，而不是硬盘。'
+  series: Synology 群晖 NAS 疑难杂症

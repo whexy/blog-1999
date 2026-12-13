@@ -1,16 +1,23 @@
+import { postPicture } from "@/lib/postPictures";
+
 interface DiagramProps {
-  /** Path under public/, without a leading slash. */
+  postSlug: string;
   src: string;
   alt?: string;
   width?: string | number;
 }
 
-const Diagram = ({ src, alt, width = "100%" }: DiagramProps) => {
+const Diagram = ({
+  postSlug,
+  src,
+  alt,
+  width = "100%",
+}: DiagramProps) => {
   return (
     <div>
       <object
         width={width}
-        data={`/${src}`}
+        data={postPicture(postSlug, src).url}
         type="image/svg+xml"
         title={alt}
         className="mx-auto"
