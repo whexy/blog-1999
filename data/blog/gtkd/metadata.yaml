@@ -1,0 +1,13 @@
+publishDate: 2023-06-11
+cat: M1 (Apple Silicon)
+en:
+  title: Running Windows Games on Mac Without Virtual Machines
+  summary: >-
+    At WWDC, Apple announced the Game Porting Toolkit, which can translate DirectX
+    APIs to Apple's own Metal API. Using the emulator included in the toolkit,
+    running Windows games on macOS has become a reality.
+zh:
+  title: 无需虚拟机，在 Mac 上运行 Windows 游戏
+  summary: >-
+    苹果在 WWDC 上公布了 Game Porting Toolkit，可以将 DirectX API 转译到自家的 Metal
+    API。通过使用套件中的模拟器，在 macOS 上运行 Windows 游戏成了现实。

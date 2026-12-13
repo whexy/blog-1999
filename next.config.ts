@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
+import legacyImages from "./data/legacy-images.json";
+
 const config: NextConfig = {
+  // Keep previously published image URLs working after the folder migration.
+  async rewrites() {
+    return Object.entries(legacyImages).map(([from, to]) => ({
+      source: encodeURI(`/${from}`),
+      destination: encodeURI(`/${to}`),
+    }));
+  },
   reactStrictMode: true,
   images: {
     remotePatterns: [

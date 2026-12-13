@@ -1,0 +1,10 @@
+publishDate: 2020-11-14
+cat: C
+en:
+  title: Inline Assembly Language in C
+  summary: >-
+    Writing assembly code is hard and boring! However, if you want to set
+    regisiters, read memories, sometimes you must do the dirty work.
+zh:
+  title: C 中的内联汇编语言
+  summary: 编写汇编代码既困难又无聊！然而，如果你想设置寄存器、读取内存，有时你必须做这些脏活。

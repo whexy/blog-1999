@@ -22,14 +22,55 @@
 ## Overview
 
 - `app/*` - All pages, layouts, static and dynamic routes, with [Next.js 13 Layouts RFC](https://nextjs.org/blog/layouts-rfc).
-  - `app/posts/*` - Blog posts with **Markdown X** and server-side customized components.
+  - `app/(root)/[lang]/posts/[slug]/` renders blog posts with MDX components.
   - `app/dyn/*` - Realtime updated posts (I call them "dynamic blogs") with **Notion** as the backend CMS.
 - `components/*` - React components designed for boosting the reading experience.
 - `lib/*` - Collection of helpful utilities or code for external services.
 - `public/*` - Static assets including images, files, etc.
 - `styles/*` - Customized code highlighting, LaTeX math support, and global CSS config.
 
-### Dynamic Content with Static Speed
+## Writing a post
+
+Create a folder under `data/blog/`. Its name becomes the URL slug for
+both languages. For example, `data/blog/blog-diy/en.md` is published
+at `/en/posts/blog-diy`.
+
+```text
+data/blog/blog-diy/
+  metadata.yaml
+  en.md
+  zh.md
+  pics/
+    chart.svg
+    title.png
+```
+
+Put the date and selection flag in `metadata.yaml` once. Give each
+translation its own title, summary and optional series.
+
+```yaml
+publishDate: 2022-02-03
+featured: true
+en:
+  title: Building Your Own Blog System
+  summary: How I built the site you are reading.
+  series: Blog Development Diary
+zh:
+  title: 构建自己的博客系统
+  summary: 我是如何搭建这个博客的。
+  series: 博客搭建手记
+```
+
+Write the body directly in each Markdown file. The renderer supports
+MDX components, including `<Diagram src="pics/chart.svg" />`. Reference
+a local image with `![Caption](pics/title.png)`. The build publishes
+pictures under `/images/<slug>/`. Posts without pictures can omit `pics/`.
+
+For a single-language post, omit the other language's file and YAML
+entry. Each translation appears in its own archive and RSS feed.
+Omit `featured` to leave the post out of Selected Writing.
+
+## Dynamic Content with Static Speed
 
 From version 2.0, All data, even for GitHub star numbers and Bilibili video information, is fetched, updated and processed on the edge server in real-time.
 When you open the page, there will be no local API calls. You will immediately receive pure HTML content with cached data from the server. As you read, the data on the page will continuously update with the latest version streamed from an edge server behind-the-scenes.

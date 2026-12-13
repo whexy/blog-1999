@@ -1,0 +1,12 @@
+publishDate: 2023-08-04
+cat: Internet
+en:
+  title: Solving SSH Key Login Issues on Synology NAS
+  summary: >-
+    Resolving the issue where SSH key login fails on Synology NAS, consistently
+    prompting for password instead.
+  series: Synology NAS Troubleshooting
+zh:
+  title: 解决群晖无法使用 ssh 密钥登录的问题
+  summary: 解决在群晖 NAS 上始终无法实现密钥登录，反而一直提示输入密码的问题。
+  series: Synology 群晖 NAS 疑难杂症

@@ -18,12 +18,10 @@ import Twemoji from "@/components/UI/Graphic/Twemoji";
 import { createSlugger } from "@/lib/slug";
 
 const staticComponents = {
-  img: ImgComponent,
   pre: CodeComponent,
   Quote: QuoteComponent,
   Small,
   Callout,
-  Diagram,
   TypstDiagram,
   Dialog,
   DialogBack,
@@ -63,7 +61,7 @@ type HeadingProps = React.ComponentPropsWithoutRef<"h2">;
  * lib/toc.ts (which slugs every heading level in the same order).
  * `scroll-mt-24` offsets the sticky site header on jump.
  */
-export function createMDXComponents() {
+export function createMDXComponents(postSlug: string) {
   const slug = createSlugger();
 
   const makeHeading = (
@@ -83,6 +81,16 @@ export function createMDXComponents() {
 
   return {
     ...staticComponents,
+    img: (props: React.ComponentProps<"img">) => (
+      <ImgComponent
+        postSlug={postSlug}
+        src={typeof props.src === "string" ? props.src : undefined}
+        alt={props.alt}
+      />
+    ),
+    Diagram: (
+      props: Omit<React.ComponentProps<typeof Diagram>, "postSlug">,
+    ) => <Diagram {...props} postSlug={postSlug} />,
     h1: makeHeading("h1"),
     h2: makeHeading("h2"),
     h3: makeHeading("h3"),

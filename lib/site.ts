@@ -33,6 +33,14 @@ export function postUrl(lang: Language, slug: string): string {
   return `${siteUrl}${postPath(lang, slug)}`;
 }
 
+export function feedPath(lang: Language) {
+  return `/${lang}/feed.xml`;
+}
+
+export function feedTypes(lang: Language) {
+  return { "application/rss+xml": feedPath(lang) };
+}
+
 /** Metadata shared by every root layout. */
 export const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -47,9 +55,7 @@ export const baseMetadata: Metadata = {
     other: [{ rel: "mask-icon", url: "/img/safari-pinned-tab.svg" }],
   },
   alternates: {
-    types: {
-      "application/rss+xml": `${siteUrl}/feed.xml`,
-    },
+    types: feedTypes(defaultLocale),
   },
 };
 
