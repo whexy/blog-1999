@@ -1,0 +1,14 @@
+publishDate: 2021-10-23
+cat: System
+en:
+  title: 'PMU Interrupts: How to handle them'
+  summary: >-
+    PMU interrupts act as an essential role between hardware and software. It gives
+    the software the ability to gain insight into its execution on the hardware. In
+    this article, I introduce you to the power of PMU and PMI and how to use them to
+    achieve your goal.
+zh:
+  title: PMU 中断：如何处理它们
+  summary: >-
+    PMU 中断在硬件和软件之间扮演着重要角色。它赋予软件深入了解其在硬件上执行情况的能力。在本文中，我将介绍 PMU 和 PMI
+    的强大功能以及如何使用它们来实现你的目标。

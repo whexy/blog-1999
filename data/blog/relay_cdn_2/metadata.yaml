@@ -1,0 +1,12 @@
+publishDate: 2022-08-17
+cat: Internet
+en:
+  title: Anonymous CDN Traffic Relay
+  summary: >-
+    Continuing the discussion on blocking and anti-blocking games around edge
+    networks.
+  series: CDN Traffic Relay
+zh:
+  title: 匿名 CDN 流量中继
+  summary: 接着聊聊围绕边缘网络进行的封禁与反封禁博弈。
+  series: CDN 实现流量中继

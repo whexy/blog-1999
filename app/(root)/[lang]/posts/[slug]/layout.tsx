@@ -1,7 +1,6 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { format, parseISO } from "date-fns";
 import Prose from "@/components/Layouts/Prose";
 import ReadTracker from "@/components/Scripts/ReadTracker";
 import License from "@/components/UI/Blog/License";
@@ -54,7 +53,7 @@ export default async function BlogLayout({
   return (
     <div>
       <JumpTable headings={headings} />
-      <WelcomeCard showButtons={false} />
+      <WelcomeCard lang={lang} showButtons={false} />
       <div>
         <article
           lang={postLang === lang ? undefined : postLang}
@@ -72,9 +71,12 @@ export default async function BlogLayout({
               <div className="inline-flex items-center space-x-1">
                 <div>{metadata.author.name} / </div>
                 <time dateTime={post.metadata.date}>
-                  {format(
-                    parseISO(post.metadata.date),
-                    "MMMM dd, yyyy",
+                  {new Date(post.metadata.date).toLocaleDateString(
+                    postLang,
+                    {
+                      dateStyle: "long",
+                      timeZone: "UTC",
+                    },
                   )}
                 </time>
               </div>

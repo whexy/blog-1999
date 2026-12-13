@@ -1,0 +1,18 @@
+publishDate: 2019-08-25
+cat: Internet
+en:
+  title: Setting Up Remote Backup for macOS
+  summary: >-
+    macOS has a magical feature called 'Time Machine'. When this feature is
+    activated, you can roll back any file in the system to any previous state. In
+    other words, macOS archives the entire state of your system at regular
+    intervals. Using this feature typically requires regularly plugging in a hard
+    drive. In this article, I achieved seamless macOS backup within the local
+    network by configuring some network protocols.
+  series: Tinkering with SUSTech Campus Network
+zh:
+  title: 搭建 macOS 的远程备份机
+  summary: >-
+    macOS 有一个神奇的功能，叫做“时间机器”。当激活这个功能的时候，你可以将系统里的任意文件回滚到之前的任意状态。换句话说，macOS
+    存档了你每隔一段时间的系统的整个状态。使用这个功能通常需要定期插入硬盘。这篇文章里我通过配置一些网络协议实现了 macOS 局域网内的无感知备份。
+  series: 折腾南科大校园网

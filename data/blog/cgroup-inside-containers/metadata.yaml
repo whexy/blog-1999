@@ -1,0 +1,8 @@
+publishDate: 2024-05-02
+cat: System
+en:
+  title: Use cgroup v2 inside docker containers
+  summary: Useful docker command to enable using cgroup (v2) inside the containers
+zh:
+  title: 在 Docker 容器内使用 cgroup v2
+  summary: 有用的 Docker 命令，用于在容器内启用 cgroup (v2) 的使用

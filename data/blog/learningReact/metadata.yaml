@@ -1,0 +1,13 @@
+publishDate: 2020-10-21
+cat: Blog System
+en:
+  title: React Learning Notes
+  summary: >-
+    React utilizes almost all the characteristics of native JavaScript. With
+    proficiency in JavaScript, React won't bring you many surprises. However,
+    compared to Vue, writing React also gives a solid feeling.
+zh:
+  title: React 学习笔记
+  summary: >-
+    React 几乎利用了原生 JavaScript 的所有特质。在对 JavaScript 比较熟练的情况下，React 不会给你带来更多的惊喜。不过，相较于
+    Vue，写 React 也给人一种踏实的感觉。

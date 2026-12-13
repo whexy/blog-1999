@@ -1,0 +1,12 @@
+publishDate: 2025-08-14
+cat: Projects
+en:
+  title: Arm VMM with Apple's Hypervisor Framework
+  summary: >-
+    Building a Virtual Machine Monitor with Apple's Hypervisor Framework on ARM
+    architecture. All in Rust.
+  series: Simpple VMM
+zh:
+  title: 使用 Apple 虚拟化框架构建 ARM VMM
+  summary: 使用 Apple 的虚拟化框架在 ARM 架构上构建虚拟机监控器。全部使用 Rust 实现。
+  series: Simpple 虚拟化

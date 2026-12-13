@@ -1,0 +1,10 @@
+publishDate: 2021-02-21
+cat: Rust
+en:
+  title: Variance in Rust
+  summary: >-
+    I'm watching Jon Gjengset's live coding stream. And the topic is "Subtyping and
+    Variance". This is my note.
+zh:
+  title: Rust 中的协变、逆变与不变
+  summary: 我正在观看 Jon Gjengset 的直播编程视频，主题是"子类型和型变"。这是我的笔记。

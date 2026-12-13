@@ -1,0 +1,12 @@
+publishDate: 2022-06-08
+cat: Internet
+en:
+  title: Self-host Relay Service with CDN
+  summary: >-
+    Build a relay service that benefits from CDN's fast delivery and has other
+    advantages.
+  series: CDN Traffic Relay
+zh:
+  title: 使用 CDN 自建中继服务
+  summary: 构建一个受益于 CDN 快速传输的中继服务，并具有其他优势。
+  series: CDN 实现流量中继
