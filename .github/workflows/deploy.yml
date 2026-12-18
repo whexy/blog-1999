@@ -1,0 +1,78 @@
+name: Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+      - run: pnpm run build:worker
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NEXT_PUBLIC_UMAMI_SCRIPT_URL: ${{ vars.NEXT_PUBLIC_UMAMI_SCRIPT_URL }}
+          NEXT_PUBLIC_UMAMI_TRACKID: ${{ vars.NEXT_PUBLIC_UMAMI_TRACKID }}
+          NEXT_PUBLIC_UMAMI_RECORDER_URL: ${{ vars.NEXT_PUBLIC_UMAMI_RECORDER_URL }}
+          UMAMI_FEED_PIXEL_URL: ${{ vars.UMAMI_FEED_PIXEL_URL }}
+      - run: pnpm dlx cf@1.1.0 workers versions create --prebuilt --dry-run
+      - uses: actions/upload-artifact@v7
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: worker
+          path: .cloudflare/output
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: Production
+      url: https://www.whexy.com
+    concurrency: production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: worker
+          path: .cloudflare/output
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.33.4
+      - name: Publish the build without changing DNS
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?Set the Production environment secret to enable publishing}"
+          WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/upload.json" \
+            pnpm dlx cf@1.1.0 workers versions create --prebuilt --tag "${GITHUB_SHA:0:12}"
+          versions=$(jq -ce 'select(.version_id) | [{version_id, percentage: 100}]' "$RUNNER_TEMP/upload.json")
+          pnpm dlx cf@1.1.0 workers deployments create --worker blog-1999 \
+            --strategy percentage --versions "$versions"
+      - name: Check both production domains
+        run: |
+          for host in whexy.com www.whexy.com; do
+            curl -fsS --retry 4 "https://$host/" -o home.html
+            grep -q '<html lang="en"' home.html
+          done

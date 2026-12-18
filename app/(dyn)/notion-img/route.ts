@@ -160,7 +160,6 @@ export async function GET(request: NextRequest) {
         "Cache-Control":
           "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400",
         "CDN-Cache-Control": "public, max-age=31536000",
-        "Vercel-CDN-Cache-Control": "public, max-age=31536000",
       },
     });
   } catch (error) {

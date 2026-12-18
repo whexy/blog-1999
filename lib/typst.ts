@@ -13,7 +13,7 @@
  * Typst binary resolution order:
  *   1. TYPST_BIN env var  — explicit override
  *   2. node_modules/.bin/typst  — installed by scripts/install-typst.mjs
- *      (present on Vercel CI and after `pnpm run build` locally)
+ *      (present in CI and after `pnpm run build` locally)
  *   3. "typst"  — rely on PATH (Nix dev shell, system install)
  */
 
@@ -63,7 +63,7 @@ function resolveTypstBin(): string {
 
 const installTip =
   "Tip: ensure typst is available. In the Nix dev shell run " +
-  "`nix develop`.\nOn Vercel, typst is installed automatically " +
+  "`nix develop`.\nFor production builds, typst is installed automatically " +
   "via the prebuild script.";
 
 function getToolchain(): TypstToolchain {

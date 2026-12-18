@@ -2,6 +2,16 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source:
+          "/post/openwrt-zhi-jie-jue-nan-ke-da-xiao-yuan-wang-deng-lu-nan-ti",
+        destination: "/posts/SUSTechWifiLogin",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

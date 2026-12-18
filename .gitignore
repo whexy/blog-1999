@@ -46,7 +46,10 @@ package-lock.json
 /tools
 .vscode
 /data/blog/images
-.vercel
+.open-next
+.cloudflare
+dist
+worker-configuration.d.ts
 
 # TypeScript incremental build cache
 *.tsbuildinfo

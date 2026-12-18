@@ -16,8 +16,8 @@ export default function Analytics() {
       <Script
         strategy="afterInteractive"
         data-website-id={websiteId}
-        // Keeps Vercel preview deployments out of the stats.
-        data-domains={new URL(siteUrl).hostname}
+        // Both production hostnames serve the same Worker.
+        data-domains={`${new URL(siteUrl).hostname},whexy.com`}
         // The table of contents rewrites the hash on every click, which
         // the tracker would otherwise record as a pageview of
         // `/posts/slug#heading`.

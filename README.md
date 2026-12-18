@@ -2,7 +2,7 @@
 
 <p align="center">
 <img src="https://img.shields.io/github/license/whexy/blog-1999?" />
-<img src="https://img.shields.io/github/deployments/whexy/blog-1999/production?label=vercel&logo=vercel&logoColor=vercel?" />
+<img src="https://github.com/whexy/blog-1999/actions/workflows/deploy.yml/badge.svg" />
 <img src="https://img.shields.io/badge/Powered%20by-React-blue" />
 </p>
 
@@ -11,7 +11,7 @@
 </p>
 
 - Framework: Next.js 16 (App Router)
-- Deployment: Vercel
+- Deployment: Cloudflare Workers via OpenNext and GitHub Actions
 - Content: MDX compiled with [@mdx-js/mdx](https://mdxjs.com), Notion with [react-notion-x](https://github.com/NotionX/react-notion-x)
 - Styling: Tailwind CSS
 
@@ -29,10 +29,21 @@
 - `public/*` - Static assets including images, files, etc.
 - `styles/*` - Customized code highlighting, LaTeX math support, and global CSS config.
 
-### Dynamic Content with Static Speed
+### Deployment
 
-From version 2.0, All data, even for GitHub star numbers and Bilibili video information, is fetched, updated and processed on the edge server in real-time.
-When you open the page, there will be no local API calls. You will immediately receive pure HTML content with cached data from the server. As you read, the data on the page will continuously update with the latest version streamed from an edge server behind-the-scenes.
+GitHub Actions builds the Next.js site and checks the Worker bundle on pull requests and pushes to `main`. Pushes to `main` publish the checked bundle to the `blog-1999` Worker. Both `whexy.com` and `www.whexy.com` are Worker custom domains.
+
+Configure the GitHub `Production` environment with the `CLOUDFLARE_ACCOUNT_ID` variable and a `CLOUDFLARE_API_TOKEN` secret with Individual Workers Editor access to `blog-1999`. CI publishes versions only. To change domains, update `cloudflare.config.ts` and run `cf workers triggers deploy --prebuilt` after building, using credentials with Workers Routes Write for the zone.
+
+The optional Umami settings in `.env.example` are repository variables. GitHub supplies the build token for repository embeds. Use a clean checkout for production builds because OpenNext bundles local Next.js environment files.
+
+```shell
+pnpm install --frozen-lockfile
+pnpm run build:worker
+cf workers versions create --prebuilt --dry-run
+```
+
+OpenNext packages the Next.js server, then the Cloudflare Vite plugin writes the deployable bundle to `.cloudflare/output`. Posts, Typst diagrams, GitHub and Bilibili embeds, RSS and the sitemap are generated at build time. Notion pages refresh through the regional cache after ten minutes.
 
 ## Learn more
 

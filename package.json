@@ -3,10 +3,12 @@
   "license": "MIT",
   "author": "Whexy <whexy@outlook.com> (https://www.whexy.com)",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "prebuild": "node scripts/install-typst.mjs",
     "build": "next build",
+    "build:worker": "opennextjs-cloudflare build --skipWranglerConfigCheck && node scripts/worker-assets.mjs && vite build",
     "start": "next start",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -23,7 +25,7 @@
     "image-size": "^2.0.4",
     "mdast-util-mdx-jsx": "^3.2.0",
     "msemoji": "^1.2.1",
-    "next": "^16.4.5",
+    "next": "^16.5.3",
     "notion-client": "^7.12.1",
     "notion-types": "^7.12.1",
     "notion-utils": "^7.12.1",
@@ -43,8 +45,11 @@
   },
   "packageManager": "pnpm@10.33.4",
   "devDependencies": {
+    "@cloudflare/config": "1.3.0",
+    "@cloudflare/vite-plugin": "^2.2.0",
     "@eslint/js": "^9.39.5",
     "@next/eslint-plugin-next": "^16.3.8",
+    "@opennextjs/cloudflare": "1.21.2",
     "@shadcn/lint": "^0.1.5",
     "@types/mdast": "^4.0.4",
     "@types/node": "^24.19.0",
@@ -55,7 +60,9 @@
     "eslint-plugin-prettier": "^5.5.6",
     "prettier": "~3.8.5",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.71.0"
+    "typescript-eslint": "^8.71.0",
+    "vite": "^8.4.4"
   }
 }

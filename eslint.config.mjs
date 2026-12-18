@@ -9,6 +9,10 @@ export default tseslint.config(
   {
     ignores: [
       ".next/**",
+      ".open-next/**",
+      ".cloudflare/**",
+      "dist/**",
+      "worker-configuration.d.ts",
       "node_modules/**",
       "public/**",
       "next-env.d.ts",

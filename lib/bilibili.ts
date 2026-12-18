@@ -38,7 +38,8 @@ export const getBilibiliData = async (
             "(KHTML, like Gecko) Chrome/126.0 Safari/537.36",
           Referer: "https://www.bilibili.com/",
         },
-        next: { revalidate: 86400 },
+        // MDX embeds are generated only at build time on Workers.
+        cache: "force-cache",
       },
     );
     if (!response.ok) {
