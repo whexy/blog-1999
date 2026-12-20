@@ -8,10 +8,7 @@ export default function PostsView({ lang }: { lang: Language }) {
   );
   if (!latest) return null;
   const selected = older.filter(p => p.metadata.featured);
-  const years = Map.groupBy(
-    older.filter(p => !p.metadata.featured),
-    p => p.metadata.date.slice(0, 4),
-  );
+  const years = Map.groupBy(older, p => p.metadata.date.slice(0, 4));
   const fullDate = new Intl.DateTimeFormat(lang, {
     dateStyle: "long",
     timeZone: "UTC",
