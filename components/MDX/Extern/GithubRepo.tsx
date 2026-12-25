@@ -28,7 +28,8 @@ const GithubRepo = async ({ repo }: GithubRepoProps) => {
     },
     {
       Icon: CodiconIssues,
-      label: "Open issues",
+      // GitHub counts pull requests as issues in this field.
+      label: "Open issues and pull requests",
       value: info?.open_issues_count,
     },
   ];
