@@ -169,13 +169,9 @@ export async function GET(request: NextRequest) {
       .split(";")[0]
       .trim()
       .toLowerCase();
-    // SVG can carry script, so only raster images are proxied.
-    if (
-      !contentType.startsWith("image/") ||
-      contentType.includes("svg")
-    ) {
+    if (!contentType.startsWith("image/")) {
       await resp.body?.cancel();
-      return errorResponse("Upstream is not a raster image", 415);
+      return errorResponse("Upstream is not an image", 415);
     }
 
     const declaredLength = Number(resp.headers.get("content-length"));
@@ -190,6 +186,8 @@ export async function GET(request: NextRequest) {
       "Content-Type": contentType,
       "Content-Length": String(body.byteLength),
       "X-Content-Type-Options": "nosniff",
+      // SVG can carry script; this keeps it inert when the image is
+      // opened as a document on this origin.
       "Content-Security-Policy": "default-src 'none'; sandbox",
       "Cache-Control":
         "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400",
