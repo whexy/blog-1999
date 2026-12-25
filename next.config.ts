@@ -53,6 +53,7 @@ const config: NextConfig = {
     };
   },
   reactStrictMode: true,
+  experimental: { globalNotFound: true },
   async redirects() {
     return [
       {
