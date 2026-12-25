@@ -8,9 +8,7 @@ import { defaultMapImageUrl } from "notion-utils";
 import { useColorScheme } from "@/lib/useColorScheme";
 import NotionTime from "./NotionTime";
 
-const Code = dynamic(() =>
-  import("react-notion-x/build/third-party/code").then(m => m.Code),
-);
+const Code = dynamic(() => import("./NotionCode"));
 import { Collection } from "react-notion-x/build/third-party/collection";
 const Equation = dynamic(() =>
   import("react-notion-x/build/third-party/equation").then(

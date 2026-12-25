@@ -32,6 +32,7 @@
     "notion-types": "^7.12.1",
     "notion-utils": "^7.12.1",
     "postcss": "^8.5.28",
+    "prismjs": "1.30.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-notion-x": "^7.12.1",
