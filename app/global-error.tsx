@@ -5,7 +5,7 @@ import Link from "next/link";
 
 interface GlobalErrorProps {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }
 
 // Last-resort boundary for errors thrown by a root layout. It
@@ -13,7 +13,7 @@ interface GlobalErrorProps {
 // and cannot rely on the site stylesheet.
 export default function GlobalError({
   error,
-  reset,
+  retry,
 }: GlobalErrorProps) {
   useEffect(() => {
     console.error(error);
@@ -33,7 +33,7 @@ export default function GlobalError({
         }}>
         <h1>Something went wrong.</h1>
         <div style={{ display: "flex", gap: "1rem" }}>
-          <button type="button" onClick={() => reset()}>
+          <button type="button" onClick={() => retry()}>
             Try again
           </button>
           <Link href="/">Return to Homepage</Link>
