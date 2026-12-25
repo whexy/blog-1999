@@ -13,7 +13,7 @@ function localeFromAcceptLanguage(
   if (!header) return undefined;
   const ranked = header
     .split(",")
-    .map((part, index) => {
+    .map(part => {
       const [tag, ...params] = part.trim().split(";");
       const qParam = params
         .map(p => p.trim())
@@ -21,12 +21,11 @@ function localeFromAcceptLanguage(
       const q = qParam ? Number(qParam.slice(2)) : 1;
       return {
         lang: tag.trim().split("-")[0].toLowerCase(),
-        q: Number.isNaN(q) ? 0 : q,
-        index,
+        q,
       };
     })
     .filter(entry => entry.q > 0)
-    .sort((a, b) => b.q - a.q || a.index - b.index);
+    .sort((a, b) => b.q - a.q);
   return ranked.map(entry => entry.lang).find(isLocale);
 }
 
@@ -35,10 +34,7 @@ export function proxy(request: NextRequest) {
 
   // Skip non-localized routes and anything that looks like a file.
   if (
-    pathname.startsWith("/api/") ||
     pathname.startsWith("/_next/") ||
-    pathname.startsWith("/images/") ||
-    pathname.startsWith("/img/") ||
     pathname.startsWith("/notion-img") ||
     pathname === "/dyn" ||
     pathname.startsWith("/dyn/") ||
@@ -68,8 +64,7 @@ export function proxy(request: NextRequest) {
 
   if (pathLocale) return NextResponse.next();
 
-  // No locale in the path: rewrite (not redirect) so CDN-cached
-  // unprefixed URLs keep working.
+  // Rewrite, not redirect, so unprefixed links keep their URL.
   const url = request.nextUrl.clone();
   url.pathname =
     pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
@@ -84,14 +79,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - Images and other static assets
-     */
-    "/((?!api|_next/static|_next/image|favicon.ico|giscus.css|robots.txt|images|img|files).*)",
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|images|img|files).*)",
   ],
 };
