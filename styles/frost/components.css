@@ -444,10 +444,14 @@
 }
 
 /* The highlighter fills a prose link with the rose on hover, so its
-   text turns on-accent, as selected text does. Scoped like the
-   typography plugin's own link styles: links in not-prose content
-   (embed cards, bubbles) keep their colors. */
-.prose
-  :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)):hover {
-  @apply text-on-accent;
+   text turns on-accent, as selected text does. The fill is a Tailwind
+   `hover:` utility, which skips touch screens; the media query keeps
+   the text color to the same devices, because a tapped link stays in
+   :hover there. Scoped like the typography plugin's own link styles:
+   links in not-prose content (embed cards, bubbles) keep their colors. */
+@media (hover: hover) {
+  .prose
+    :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)):hover {
+    @apply text-on-accent;
+  }
 }
