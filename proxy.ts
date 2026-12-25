@@ -73,7 +73,13 @@ export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
   url.pathname =
     pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
-  return NextResponse.rewrite(url);
+  const response = NextResponse.rewrite(url);
+  // Replaces the header Next.js sets, so its own names are repeated.
+  response.headers.set(
+    "Vary",
+    "Accept-Language, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch, Next-Url",
+  );
+  return response;
 }
 
 export const config = {
