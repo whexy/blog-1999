@@ -51,7 +51,7 @@ const Comment = ({ slug, lang }: CommentProps) => {
   }, [slug]);
 
   return (
-    <div className="mx-auto max-w-full px-2">
+    <div className="px-2 pb-10">
       <Giscus
         repo="whexy/whexy-blog-comments"
         repoId="R_kgDOGOIOyA"

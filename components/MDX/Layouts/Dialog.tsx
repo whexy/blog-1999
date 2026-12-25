@@ -12,9 +12,7 @@ export const Dialog = ({ children }: DialogProps) => {
         <div className="absolute inset-0 bg-white/10" />
         <div className="relative">{children}</div>
       </div>
-      <div className="flex-shrink-0">
-        <Avatar className="h-12 w-12" />
-      </div>
+      <Avatar className="h-12 w-12 shrink-0" />
     </div>
   );
 };
@@ -22,12 +20,7 @@ export const Dialog = ({ children }: DialogProps) => {
 export const DialogBack = ({ children }: DialogProps) => {
   return (
     <div className="not-prose my-3 mr-4 flex items-end justify-start gap-2">
-      <div className="flex-shrink-0">
-        <Avatar
-          className="h-12 w-12"
-          style={{ transform: `scale(-1, 1)` }}
-        />
-      </div>
+      <Avatar className="h-12 w-12 shrink-0 -scale-x-100" />
       <div className="bubble bubble-peer">
         {/* iMessage-style glassy overlay */}
         <div className="absolute inset-0 bg-white/20" />

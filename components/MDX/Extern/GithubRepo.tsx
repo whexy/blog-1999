@@ -53,7 +53,7 @@ const GithubRepo = async ({ repo }: GithubRepoProps) => {
                 width={60}
               />
             ) : (
-              <div className="bg-placeholder flex h-15 w-15 items-center justify-center overflow-hidden rounded-full">
+              <div className="bg-placeholder flex h-15 w-15 items-center justify-center rounded-full">
                 <GithubMark className="text-ink-faint h-8 w-8" />
               </div>
             )}
