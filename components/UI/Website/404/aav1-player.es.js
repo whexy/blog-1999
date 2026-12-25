@@ -424,7 +424,7 @@ function q({ url: h, fps: e, width: t, height: r }) {
           }
         };
         n("loading");
-        const E = await fetch(h, { cache: "no-store", signal: U.signal });
+        const E = await fetch(h, { signal: U.signal });
         if (!E.ok)
           throw new Error(`Failed to fetch ${h}: ${E.statusText}`);
         const I = await E.arrayBuffer();
