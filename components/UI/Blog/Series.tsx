@@ -5,7 +5,7 @@ import { BookOpenIcon } from "@heroicons/react/24/solid";
 import { track } from "@/lib/analytics";
 import { postPath, type Language } from "@/lib/site";
 
-export interface SeriesEntry {
+interface SeriesEntry {
   slug: string;
   title: string;
 }

@@ -3,9 +3,7 @@ import path from "path";
 import { CORE_SCHEMA, load } from "js-yaml";
 import { locales, type Language } from "@/lib/site";
 
-export type { Language } from "@/lib/site";
-
-export type Metadata = {
+type Metadata = {
   title: string;
   summary: string;
   /** Publish instant as an ISO-8601 string (for sorting, feeds). */
@@ -128,10 +126,6 @@ function comparePosts(a: BlogPost, b: BlogPost): number {
 
 let cache: BlogPost[] | undefined;
 
-export function clearBlogCache(): void {
-  cache = undefined;
-}
-
 export function getAllBlogPosts(): BlogPost[] {
   if (cache) return cache;
   const dir = path.join(process.cwd(), blogPostDir);
@@ -154,7 +148,7 @@ export function getAllBlogPosts(): BlogPost[] {
  */
 export function getBlogPost(
   slug: string,
-  lang: Language = "en",
+  lang: Language,
 ): BlogPost | undefined {
   const all = getAllBlogPosts();
   return (

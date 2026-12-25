@@ -1,25 +1,18 @@
 import Twemoji from "@/components/UI/Graphic/Twemoji";
-import Image from "next/image";
 
 interface CalloutProps {
-  pic?: string;
   icon?: string;
   title?: string;
   children?: React.ReactNode;
 }
 
-const Callout = ({ pic, icon, title, children }: CalloutProps) => {
+const Callout = ({ icon, title, children }: CalloutProps) => {
   return (
     <div className="callout relative mx-auto my-2 break-inside-avoid-page">
-      {/* Icon/pic background - outside the blurred container */}
+      {/* Icon background - outside the blurred container */}
       {icon && (
         <span className="absolute top-4 right-4 z-0 h-24 w-24 opacity-30">
           <Twemoji emoji={icon} />
-        </span>
-      )}
-      {pic && (
-        <span className="not-prose absolute top-4 right-4 z-0 opacity-20">
-          <Image src={pic} alt="" height={96} width={96} />
         </span>
       )}
 
