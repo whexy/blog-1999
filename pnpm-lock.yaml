@@ -110,6 +110,9 @@ importers:
       '@shadcn/lint':
         specifier: ^0.1.5
         version: 0.1.5(@typescript-eslint/parser@8.76.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))
+      '@types/hast':
+        specifier: ^3.0.5
+        version: 3.0.5
       '@types/mdast':
         specifier: ^4.0.4
         version: 4.0.4

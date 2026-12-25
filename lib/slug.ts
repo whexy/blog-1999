@@ -1,12 +1,7 @@
 /**
  * Deterministic, GitHub-style slugify used for heading anchor ids.
- *
- * The SAME function must be used by both the table-of-contents
- * extractor (lib/toc.ts) and the rendered heading overrides
- * (components/MDX/MDXComponents.tsx), otherwise jump-table links
- * will not resolve to the rendered heading ids.
  */
-export function slugify(text: string): string {
+function slugify(text: string): string {
   return text
     .trim()
     .toLowerCase()
@@ -16,15 +11,7 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, ""); // trim leading/trailing dashes
 }
 
-/**
- * Creates a stateful slugifier that de-duplicates collisions by
- * appending an incrementing suffix (`-1`, `-2`, ...), matching the
- * behaviour of rehype-slug / GitHub.
- *
- * Because MDX headings render in document order, replaying this
- * counter in the same order (extractor + heading overrides) yields
- * identical ids on both sides.
- */
+/** Repeated headings get a `-1`, `-2`, ... suffix. */
 export function createSlugger() {
   const seen = new Map<string, number>();
   return function slug(text: string): string {
