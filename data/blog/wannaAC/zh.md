@@ -8,7 +8,7 @@
 
 ## 展示
 
-**平台地址：http://ac.whexy.com**
+**平台地址：`http://ac.whexy.com`**
 
 <Dialog>因平台显著降低了作业难度。按任课教师要求已经关停。</Dialog>
 

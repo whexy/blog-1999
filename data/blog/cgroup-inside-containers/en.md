@@ -10,7 +10,7 @@ In my recent endeavors, I've been conducting fuzzing experiments using Docker on
 docker run -d --cpus=1.5 --memory=3.5g whexy/fuzztest:latest
 ```
 
-I utilize [BandFuzz](https://fuzz.band/), a collaborative fuzzing framework that can smartly resumes fuzzing tasks if they crash. However, I encountered a significant issue when the memory usage of a container exceeded 3.5GB. The Linux Out-Of-Memory (OOM) killer would terminate the entire container, including my vital auto-resume daemon.
+I utilize [BandFuzz](https://github.com/whexy/BandFuzz), a collaborative fuzzing framework that can smartly resumes fuzzing tasks if they crash. However, I encountered a significant issue when the memory usage of a container exceeded 3.5GB. The Linux Out-Of-Memory (OOM) killer would terminate the entire container, including my vital auto-resume daemon.
 
 ## The Challenge
 

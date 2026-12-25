@@ -84,7 +84,7 @@ CDN不会转发它接收到的每个数据包。许多云服务提供商只允�
 - 一个远程服务器（如EC2或免费的Oracle Cloud）
 - 一个CDN服务（如CloudFront或Cloudflare）
 - 一个域名来获取SSL证书（如whexy.com）
-- 支持基于WSS的Vmess/Trojan的客户端应用（如[Clash](https://github.com/Dreamacro/clash)）
+- 支持基于WSS的Vmess/Trojan的客户端应用（如[Clash](https://web.archive.org/web/20220609121931/https://github.com/Dreamacro/clash)）
 - 支持基于WS的Vmess/Trojan的服务器应用（如[trojan-go](https://hub.docker.com/r/p4gefau1t/trojan-go)或[xray](https://hub.docker.com/r/teddysun/xray)）
 
 </Callout>

@@ -1,4 +1,4 @@
-上篇博客中介绍了一种利用 CDN 实现网络流量中继的方案： [Self-host Relay Service with CDN](https://www.whexy.com/posts/relay_cdn)。我们将 TCP 和 UDP 流量封装在 Websocket 通道中，通过 CDN 转发至中继服务器。
+上篇博客中介绍了一种利用 CDN 实现网络流量中继的方案： [Self-host Relay Service with CDN](/zh/posts/relay_cdn)。我们将 TCP 和 UDP 流量封装在 Websocket 通道中，通过 CDN 转发至中继服务器。
 
 使用 CDN 转发流量使得正在侦听的第三方无法确定中继服务器的真实地址，从而加大了审查者封锁的难度。这样的安全特性激励了越来越多的用户使用类似的方法绕过互联网审查。例如，[Trojan 项目的文档](https://p4gefau1t.github.io/trojan-go/advance/websocket/) 就推荐使用 Websocket 进行 CDN 转发。主流代理软件也纷纷添加了对 Websocket 通道的支持。
 
@@ -82,7 +82,7 @@ ESNI 保护了 HTTPS 的私密性。通过 HTTPS 发出的 DNS 请求又保护�
 
 同志们，我们正处于革命前夜。眼下，有志之士纷纷投身到下一代 Web 技术的研发中去。乌云的背后是漫天繁星。到那时，封锁与突围的博弈又会是怎样的精彩，我已经迫不及待地想看到了。
 
-[^1]: [Google 关闭域前置，影响反审查工具](https://www.solidot.org/story?sid=56211). Solidot.
+[^1]: [Google 关闭域前置，影响反审查工具](https://web.archive.org/web/20221002155517/https://www.solidot.org/story?sid=56211). Solidot.
 
 [^2]: [South Korea is Censoring the Internet by Snooping on SNI Traffic](https://www.bleepingcomputer.com/news/security/south-korea-is-censoring-the-internet-by-snooping-on-sni-traffic/). Bleeping Computer. 2019
 

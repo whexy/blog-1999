@@ -62,7 +62,7 @@ The Berkeley version of Unix (BSD) introduced the`vfork()` system call in the ea
   parent and the child processes will hang. I found it quite
   interesting because I just met the same problem when writing
   asynchronized programs in Rust. See my post [Asynchronous
-  Mutex](http://whexy.com/posts/asynchronous/).
+  Mutex](/en/posts/asynchronous).
 </Callout>
 
 #### posix_spawn()

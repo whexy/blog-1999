@@ -42,7 +42,7 @@ I thought, with this networking method, next I just need to use any device to lo
 
 ### Setback 1: Cannot access CAS login page, OpenWrt cannot resolve intranet addresses
 
-Just after creating the network, I found all networks were inaccessible. But the router settings page showed A network card was indeed assigned an IP address from the school intranet. Finally tried manually accessing [Southern University of Science and Technology Campus Network Authentication Page](172.16.16.20:803/sustc_cas.php) by direct IP address, success. After that I could indeed access internet, but still couldn't access school website, self-service printers, course selection system, and other campus services.
+Just after creating the network, I found all networks were inaccessible. But the router settings page showed A network card was indeed assigned an IP address from the school intranet. Finally tried manually accessing [Southern University of Science and Technology Campus Network Authentication Page](http://172.16.16.20:803/sustc_cas.php) by direct IP address, success. After that I could indeed access internet, but still couldn't access school website, self-service printers, course selection system, and other campus services.
 
 Searching for answers on Google, I found the problem was with DNS resolution (surprise: the first person to discover this problem and post on Enshan forum was a senior from SUSTech). The router didn't inherit the school's DNS. For convenience, SUSTech uses its own DNS for intranet to implement services like ACM OnlineJudge, self-service printing, utility bill payments. This way you only need to enter short addresses like acm/, pms/ in browser address bar to access corresponding pages.
 

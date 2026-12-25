@@ -91,7 +91,7 @@ To build our self-host relay service, we need the following:
 - A remote server (like EC2 or free Oracle Cloud)
 - A CDN service (like CloudFront or Cloudflare)
 - A domain to obtain an SSL certificate (like whexy.com)
-- A client APP that supports Vmess/Trojan over WSS (like [Clash](https://github.com/Dreamacro/clash))
+- A client APP that supports Vmess/Trojan over WSS (like [Clash](https://web.archive.org/web/20220609121931/https://github.com/Dreamacro/clash))
 - A server APP that supports Vmess/Trojan over WS (like [trojan-go](https://hub.docker.com/r/p4gefau1t/trojan-go) or [xray](https://hub.docker.com/r/teddysun/xray))
 
 </Callout>

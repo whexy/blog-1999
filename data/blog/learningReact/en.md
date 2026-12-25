@@ -1,6 +1,6 @@
 React utilizes almost all the characteristics of native JavaScript. With proficiency in JavaScript, React won't bring you many surprises. However, compared to Vue, writing React also gives a solid feeling.
 
-Notes after reading [React Documentation](https://zh-hans.reactjs.org/docs/getting-started.html)
+Notes after reading [React Documentation](https://react.dev/learn)
 
 ## JSX
 
@@ -99,7 +99,7 @@ All kinds of GUI drawing languages constantly emphasize one concept — **consis
 
 For example, the iOS frontend framework SwiftUI emphasizes the concept of "Single Source of Truth" everywhere. Although React doesn't have a strict concept of state screening, you can pass the content of `state` as the next `props` to child components. React vividly calls this writing style "downward flow."
 
-However, React prohibits any modification of incoming properties. If we want to modify a single data source in child components, we need to call the **unique modification function**, which is calling the modification function implemented by ancestors holding state (called "reverse data flow" in ["Thinking in React"](https://zh-hans.reactjs.org/docs/thinking-in-react.html)). ~~This is quite troublesome.~~ React claims this is to facilitate bug tracking because data modification has only one entry point.
+However, React prohibits any modification of incoming properties. If we want to modify a single data source in child components, we need to call the **unique modification function**, which is calling the modification function implemented by ancestors holding state (called "reverse data flow" in ["Thinking in React"](https://react.dev/learn/thinking-in-react)). ~~This is quite troublesome.~~ React claims this is to facilitate bug tracking because data modification has only one entry point.
 
 ## Lifecycle
 

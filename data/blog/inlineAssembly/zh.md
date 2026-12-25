@@ -10,7 +10,7 @@
 asm asm-qualifiers ( Assembler Instructions );
 ```
 
-例如，在 [PMU 设置](https://www.notion.so/PMU-settings-a48f59bad9f741c7ac1d94dcca3800e1) 中，我们想读取系统寄存器 `PMCR_EL0`，以确保 PMU 是否设置成功。相应的汇编指令是 `MRS x0, PMCR_EL0`。在 C 代码中，我们可以写：
+例如，在 PMU 设置中，我们想读取系统寄存器 `PMCR_EL0`，以确保 PMU 是否设置成功。相应的汇编指令是 `MRS x0, PMCR_EL0`。在 C 代码中，我们可以写：
 
 ```c
 asm ("mrs x0, PMCR_EL0");
