@@ -1,5 +1,3 @@
-.next
-node_modules
 public
 pnpm-lock.yaml
 
@@ -9,7 +7,5 @@ components/UI/Website/404/aav1-player.es.js
 # Copied verbatim from the frost skill; re-synced by copying.
 styles/frost
 
-.open-next
-.cloudflare
-dist
-worker-configuration.d.ts
+# Published posts keep their own formatting.
+data/blog
