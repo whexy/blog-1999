@@ -11,7 +11,6 @@ import Small from "@/components/MDX/Layouts/Small";
 import GithubRepo from "@/components/MDX/Extern/GithubRepo";
 import Bilibili from "@/components/MDX/Extern/Bilibili";
 
-// Special Components
 import Depth3D from "@/components/UI/Animation/Depth3D";
 
 import { createSlugger } from "@/lib/slug";

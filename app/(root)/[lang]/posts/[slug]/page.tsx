@@ -20,7 +20,6 @@ import { feedTypes, postPath, type Language } from "@/lib/site";
 import { evaluate } from "@mdx-js/mdx";
 import * as runtime from "react/jsx-runtime";
 
-// rehype and remark plugins
 import rehypePrism from "rehype-prism-plus";
 import rehypeCodeTitles from "rehype-code-titles";
 import rehypeKatex from "rehype-katex";
@@ -43,7 +42,6 @@ export default async function LanguagePost({ params }: PageProps) {
   const { lang, slug } = await params;
   const post = getBlogPost(slug, lang);
 
-  // Compile and render MDX content
   const { default: MDXContent } = await evaluate(post.content, {
     ...runtime,
     rehypePlugins: [rehypeCodeTitles, rehypePrism, rehypeKatex],

@@ -15,12 +15,10 @@ export function isLocale(value: string): value is Language {
   return (locales as readonly string[]).includes(value);
 }
 
-/** Site-relative path of a post in a given language. */
 export function postPath(lang: Language, slug: string): string {
   return `/${lang}/posts/${slug}`;
 }
 
-/** Absolute URL of a post in a given language. */
 export function postUrl(lang: Language, slug: string): string {
   return `${siteUrl}${postPath(lang, slug)}`;
 }

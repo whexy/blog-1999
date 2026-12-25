@@ -13,7 +13,6 @@ interface SeriesEntry {
 interface SeriesProps {
   /** Slug of the current post (highlighted in the list). */
   slug: string;
-  /** Series name. */
   series: string;
   /** Posts in the series, in reading order. */
   posts: SeriesEntry[];
@@ -28,15 +27,12 @@ const Series = ({
 }: SeriesProps) => {
   return (
     <div className="glass-card not-prose m-4 rounded-2xl p-6">
-      {/* Background decoration */}
       <div className="glass-tint from-red-100/20 via-red-50/10 to-orange-100/20" />
       <div className="glow-blob -top-8 -right-8 h-32 w-32 from-red-200/20 to-orange-200/20 blur-2xl" />
       <div className="glow-blob -bottom-6 -left-6 h-24 w-24 from-red-200/15 to-orange-200/15 blur-xl" />
 
-      {/* Glass shine effect */}
       <div className="glass-shine" />
 
-      {/* Header */}
       <div className="relative mb-6 flex items-center gap-3">
         <div className="icon-tile bg-gradient-to-br from-red-500/20 to-orange-500/20">
           <BookOpenIcon className="h-5 w-5 text-red-700" />
@@ -46,7 +42,6 @@ const Series = ({
         </h3>
       </div>
 
-      {/* Series list */}
       <div className="relative space-y-2">
         {seriesPosts.map(({ slug, title }, index) => {
           const isActive = slug === thisSlug;
