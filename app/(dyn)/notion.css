@@ -55,6 +55,12 @@
   @apply !overflow-hidden !rounded-lg;
 }
 
+/* Transparent diagrams have dark labels, and Frost's white turns dark. */
+.notion-asset-wrapper-image img,
+.medium-zoom-image {
+  background-color: #fff;
+}
+
 /* Database Gallery View */
 
 .notion-gallery-grid {
