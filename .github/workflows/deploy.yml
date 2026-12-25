@@ -56,9 +56,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 10.33.4
       - name: Publish the build without changing DNS
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -66,9 +63,9 @@ jobs:
         run: |
           : "${CLOUDFLARE_API_TOKEN:?Set the Production environment secret to enable publishing}"
           WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/upload.json" \
-            pnpm dlx cf@1.1.0 workers versions create --prebuilt --tag "${GITHUB_SHA:0:12}"
+            npx --yes --ignore-scripts cf@1.1.0 workers versions create --prebuilt --tag "${GITHUB_SHA:0:12}"
           versions=$(jq -ce 'select(.version_id) | [{version_id, percentage: 100}]' "$RUNNER_TEMP/upload.json")
-          pnpm dlx cf@1.1.0 workers deployments create --worker blog-1999 \
+          npx --yes --ignore-scripts cf@1.1.0 workers deployments create --worker blog-1999 \
             --strategy percentage --versions "$versions"
       - name: Check both production domains
         run: |

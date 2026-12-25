@@ -12,7 +12,8 @@ export default tseslint.config(
   {
     ignores: [
       ".next/**",
-      "node_modules/**",
+      ".open-next/**",
+      ".cloudflare/**",
       "public/**",
       "next-env.d.ts",
       "components/UI/Website/404/aav1-player.es.js",
@@ -22,7 +23,6 @@ export default tseslint.config(
     files: ["**/*.{js,jsx,ts,tsx}"],
     languageOptions: {
       parser: tseslint.parser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
     },
     // @next/next is registered without rules so the source's inline
     // eslint-disable comments resolve to a known rule in this config too.
@@ -56,19 +56,8 @@ export default tseslint.config(
     // the site theme, including the literal window-control colours.
     files: ["app/not-found.tsx"],
     rules: {
-      "shadcn/no-raw-colors": "off",
       "shadcn/no-arbitrary-values": "off",
     },
-  },
-  {
-    // glass-tint / glow-blob decorative gradients. The theme declares four
-    // colours, so multi-hue blooms have no token equivalent by design.
-    files: [
-      "app/(root)/[lang]/error.tsx",
-      "components/UI/Homepage/WelcomeCard.tsx",
-      "components/UI/Blog/Series.tsx",
-    ],
-    rules: { "shadcn/no-raw-colors": "off" },
   },
   {
     // Animated or per-instance transforms that cannot be static classes.
