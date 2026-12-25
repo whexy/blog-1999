@@ -36,7 +36,7 @@ const NotionImageWrapper = ({
   className,
   style,
 }: NotionImageWrapperProps) => {
-  // In my CloudFront settings, /notion-img?url=<img_url> is cached.
+  // The /notion-img route caches images at the Cloudflare edge.
   // Inline data: URLs need no proxying.
   const imageSrc = src?.startsWith("data:")
     ? src

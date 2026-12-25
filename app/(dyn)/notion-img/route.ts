@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 
 // Hosts that react-notion-x / notion-utils `defaultMapImageUrl`
 // produces for images, plus the hosts Notion redirects them to.
@@ -100,6 +100,29 @@ async function readLimited(
   return body;
 }
 
+// `caches` exists only in the Workers runtime, so `next dev` and
+// `next start` run uncached.
+async function openImageCache(): Promise<Cache | undefined> {
+  try {
+    return await globalThis.caches?.open("notion-img");
+  } catch (error) {
+    console.error("Error opening image cache:", error);
+    return undefined;
+  }
+}
+
+async function matchImage(
+  cache: Cache | undefined,
+  key: string,
+): Promise<Response | undefined> {
+  try {
+    return await cache?.match(key);
+  } catch (error) {
+    console.error("Error reading image cache:", error);
+    return undefined;
+  }
+}
+
 export async function GET(request: NextRequest) {
   const rawUrl = request.nextUrl.searchParams.get("url");
   if (!rawUrl) {
@@ -114,6 +137,19 @@ export async function GET(request: NextRequest) {
   }
   if (!isAllowedUrl(imageUrl)) {
     return errorResponse("URL host is not allowed", 403);
+  }
+
+  // Keyed on `url` alone so unrelated query parameters cannot
+  // create duplicate entries.
+  const cacheKey = new URL("/notion-img", request.nextUrl.origin);
+  cacheKey.searchParams.set("url", imageUrl.href);
+  const cache = await openImageCache();
+  const cached = await matchImage(cache, cacheKey.href);
+  if (cached) {
+    return new NextResponse(cached.body, {
+      status: cached.status,
+      headers: cached.headers,
+    });
   }
 
   try {
@@ -150,17 +186,30 @@ export async function GET(request: NextRequest) {
     const body = await readLimited(resp);
     if (!body) return errorResponse("Image too large", 413);
 
+    const headers = {
+      "Content-Type": contentType,
+      "Content-Length": String(body.byteLength),
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "default-src 'none'; sandbox",
+      "Cache-Control":
+        "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400",
+      "CDN-Cache-Control": "public, max-age=31536000",
+    };
+    if (cache) {
+      after(async () => {
+        try {
+          await cache.put(
+            cacheKey.href,
+            new Response(body as BodyInit, { headers }),
+          );
+        } catch (error) {
+          console.error("Error writing image cache:", error);
+        }
+      });
+    }
     return new NextResponse(body as BodyInit, {
       status: 200,
-      headers: {
-        "Content-Type": contentType,
-        "Content-Length": String(body.byteLength),
-        "X-Content-Type-Options": "nosniff",
-        "Content-Security-Policy": "default-src 'none'; sandbox",
-        "Cache-Control":
-          "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400",
-        "CDN-Cache-Control": "public, max-age=31536000",
-      },
+      headers,
     });
   } catch (error) {
     console.error("Error fetching image:", error);
