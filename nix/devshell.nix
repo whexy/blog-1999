@@ -14,7 +14,6 @@ pkgs.mkShell {
   packages = [
     pkgs.nodejs_22
     pkgs.pnpm_10
-    pkgs.typescript
     pkgs.git
     perSystem.self.typst
     perSystem.self.tinymist
@@ -39,13 +38,9 @@ pkgs.mkShell {
     echo "  pnpm run dev     start dev server (http://localhost:3000)"
     echo "  pnpm run build   production build"
     echo "  pnpm run lint    eslint"
-    echo "  nix flake check  run checks (lint + typecheck + pre-commit hooks)"
+    echo "  nix flake check  run checks (lint + typecheck)"
     echo ""
     echo "  git-hooks installed; they also run on every commit."
     echo ""
-
-    if [ ! -f .env.local ]; then
-      echo "  note: .env.local not found (see .env.example for required vars)"
-    fi
   '';
 }

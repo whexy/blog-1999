@@ -13,8 +13,6 @@ pkgs.stdenvNoCC.mkDerivation {
 
   pnpmDeps = perSystem.self.pnpm-deps;
 
-  dontConfigure = false;
-
   buildPhase = ''
     runHook preBuild
     # node_modules is materialized by pnpmConfigHook from pnpmDeps.

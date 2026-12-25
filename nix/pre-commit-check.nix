@@ -26,16 +26,13 @@ inputs.git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
     # Runs in the working tree, so node_modules must be installed (pnpm install).
     eslint = {
       enable = true;
-      name = "eslint";
       entry = "node_modules/.bin/eslint --max-warnings=0 --no-warn-ignored";
       files = "\\.(js|jsx|ts|tsx|mjs)$";
-      pass_filenames = true;
     };
 
     # Project-wide TypeScript typecheck (no per-file args).
     tsc = {
       enable = true;
-      name = "tsc";
       entry = "node_modules/.bin/tsc --noEmit";
       files = "\\.(ts|tsx)$";
       pass_filenames = false;
