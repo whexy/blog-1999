@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { Block } from "notion-types";
 import { defaultMapImageUrl } from "notion-utils";
 import { useColorScheme } from "@/lib/useColorScheme";
+import NotionTime from "./NotionTime";
 
 const Code = dynamic(() =>
   import("react-notion-x/build/third-party/code").then(m => m.Code),
@@ -99,6 +100,14 @@ const NotionPageLink = ({
   </Link>
 );
 
+const renderCreatedTime = ({ block }: { block: Block }) => (
+  <NotionTime timestamp={block.created_time} />
+);
+
+const renderLastEditedTime = ({ block }: { block: Block }) => (
+  <NotionTime timestamp={block.last_edited_time} />
+);
+
 type RenderProps = Omit<
   React.ComponentProps<typeof NotionRenderer>,
   "darkMode"
@@ -119,6 +128,8 @@ export default function NotionClientRenderer(props: RenderProps) {
         Equation,
         Modal,
         PageLink: NotionPageLink,
+        propertyCreatedTimeValue: renderCreatedTime,
+        propertyLastEditedTimeValue: renderLastEditedTime,
       }}
       {...props}
     />
