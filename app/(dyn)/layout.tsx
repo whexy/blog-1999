@@ -1,4 +1,5 @@
 import "../../styles/globals.css";
+import "../../styles/frost/prism-gruvbox.css";
 import "katex/dist/katex.min.css";
 import "./notion.css";
 import React from "react";
