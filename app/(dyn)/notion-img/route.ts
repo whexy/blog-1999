@@ -100,29 +100,6 @@ async function readLimited(
   return body;
 }
 
-// `caches` exists only in the Workers runtime, so `next dev` and
-// `next start` run uncached.
-async function openImageCache(): Promise<Cache | undefined> {
-  try {
-    return await globalThis.caches?.open("notion-img");
-  } catch (error) {
-    console.error("Error opening image cache:", error);
-    return undefined;
-  }
-}
-
-async function matchImage(
-  cache: Cache | undefined,
-  key: string,
-): Promise<Response | undefined> {
-  try {
-    return await cache?.match(key);
-  } catch (error) {
-    console.error("Error reading image cache:", error);
-    return undefined;
-  }
-}
-
 export async function GET(request: NextRequest) {
   const rawUrl = request.nextUrl.searchParams.get("url");
   if (!rawUrl) {
@@ -143,8 +120,16 @@ export async function GET(request: NextRequest) {
   // create duplicate entries.
   const cacheKey = new URL("/notion-img", request.nextUrl.origin);
   cacheKey.searchParams.set("url", imageUrl.href);
-  const cache = await openImageCache();
-  const cached = await matchImage(cache, cacheKey.href);
+  let cache: Cache | undefined;
+  let cached: Response | undefined;
+  try {
+    // `caches` exists only in the Workers runtime, so `next dev` and
+    // `next start` run uncached.
+    cache = await globalThis.caches?.open("notion-img");
+    cached = await cache?.match(cacheKey.href);
+  } catch (error) {
+    console.error("Error reading image cache:", error);
+  }
   if (cached) {
     return new NextResponse(cached.body, {
       status: cached.status,
@@ -191,7 +176,6 @@ export async function GET(request: NextRequest) {
       "Content-Security-Policy": "default-src 'none'; sandbox",
       "Cache-Control":
         "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400",
-      "CDN-Cache-Control": "public, max-age=31536000",
     };
     if (cache) {
       after(async () => {
@@ -205,10 +189,7 @@ export async function GET(request: NextRequest) {
         }
       });
     }
-    return new NextResponse(body as BodyInit, {
-      status: 200,
-      headers,
-    });
+    return new NextResponse(body as BodyInit, { headers });
   } catch (error) {
     console.error("Error fetching image:", error);
     return errorResponse("Internal server error", 502);
