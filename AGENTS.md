@@ -1,7 +1,5 @@
 # Agent Guidelines for blog-1999
 
-This document provides coding agents with essential information about the blog-1999 codebase.
-
 ## Project Overview
 
 Next.js (App Router) blog system with MDX content and Notion CMS integration. Uses TypeScript, Tailwind CSS v4, React 19, and server-side rendering. The toolchain is Nix-managed (Node 22 / pnpm 10).
@@ -9,23 +7,12 @@ Next.js (App Router) blog system with MDX content and Notion CMS integration. Us
 ## Build & Development Commands
 
 ```bash
-# Install dependencies (uses pnpm 10)
 pnpm install
-
-# Development server (http://localhost:3000)
-pnpm run dev
-
-# Production build
-pnpm run build
-
-# Start production server
-pnpm run start
-
-# Lint all files (ESLint flat config)
+pnpm run dev           # http://localhost:3000
 pnpm run lint
-
-# Auto-fix lint/formatting issues
-pnpm run lint:fix
+pnpm run lint:fix      # also fixes formatting
+pnpm run build
+pnpm run build:worker  # what CI builds; includes next build
 
 # Opt-in Tailwind design-system audit (warnings only)
 pnpm run lint:tailwind
@@ -37,7 +24,7 @@ The repo is Nix-managed via [numtide/blueprint](https://numtide.github.io/bluepr
 with all Nix files under `nix/` (prefix configured in `flake.nix`).
 
 ```bash
-nix develop        # reproducible dev shell (Node 22, pnpm 10, TypeScript) + installs git hooks
+nix develop        # reproducible dev shell (Node 22, pnpm 10) + installs git hooks
 nix flake check    # runs lint + typecheck checks in an offline sandbox
 nix fmt            # treefmt: prettier (project) + nixfmt (*.nix)
 ```
@@ -45,15 +32,6 @@ nix fmt            # treefmt: prettier (project) + nixfmt (*.nix)
 With [direnv](https://direnv.net), `.envrc` (`use flake`) auto-loads the dev
 shell on `cd` (run `direnv allow` once).
 
-- `nix/devshell.nix` - default dev shell; its shellHook installs the git-hooks.
-- `nix/formatter.nix` + `nix/treefmt.nix` - `nix fmt` (shared treefmt config).
-- `nix/pre-commit-check.nix` - [git-hooks.nix](https://github.com/cachix/git-hooks.nix)
-  config (treefmt, eslint, tsc, nil, statix). Devshell-only (not a flake check),
-  because eslint/tsc/prettier need the project-local `node_modules`. Runs on
-  every `git commit`; the generated `.pre-commit-config.yaml` is gitignored.
-- `nix/checks/{lint,typecheck}.nix` - flake checks (consume the deps package via
-  `perSystem.self.pnpm-deps`). These provide the offline/CI lint+typecheck
-  coverage that the working-tree git hooks cannot run in the sandbox.
 - `nix/packages/pnpm-deps.nix` - offline pnpm dependency store, exposed as
   `packages.<system>.pnpm-deps` (a fixed-output derivation). **When
   `pnpm-lock.yaml` changes, the `hash` here must be regenerated**: set it to
@@ -64,147 +42,27 @@ shell on `cd` (run `direnv allow` once).
 - No automated test suite currently configured
 - Manual testing via `pnpm run dev` and browser verification
 - Type checking via TypeScript compiler: `npx tsc --noEmit`
-- CI-style verification: `nix flake check` (lint + typecheck, fully offline)
-
-## Code Style & Formatting
-
-### Prettier Configuration
-
-- **Print Width**: 70 characters
-- **Indentation**: 2 spaces, no tabs
-- **Quotes**: Double quotes for strings
-- **Semicolons**: Required
-- **Trailing Commas**: Always (ES5+ compatible)
-- **Arrow Functions**: Avoid parentheses when possible (`x => x`)
-- **Bracket Spacing**: Enabled (`{ foo }` not `{foo}`)
-- **JSX**: Brackets on same line as last prop
-- **Plugins**: prettier-plugin-tailwindcss (auto-sorts classes)
-
-### ESLint Rules
-
-- **Flat config**: `eslint.config.mjs` (ESLint 9 flat config; the legacy
-  `.eslintrc.json` has been removed)
-- Composes: `@eslint/js` recommended, `eslint-config-next` (core-web-vitals +
-  typescript), `typescript-eslint` recommended, and
-  `eslint-plugin-prettier/recommended`
-- **Unused vars**: Error
-- **Explicit any**: Error (avoid `any` type)
-- Prettier integration enabled
-- Run directly with `pnpm run lint` (`eslint .`); `next lint` is removed in
-  Next 16
-
-## TypeScript Configuration
-
-### Strict Mode
-
-- `strict: false` (permissive mode)
-- `strictNullChecks: false`
-- Use optional chaining (`?.`) and nullish coalescing (`??`) liberally
-
-### Path Aliases
-
-```typescript
-@/components/* → components/*
-@/lib/*        → lib/*
-@/data/*       → data/*
-@/public/*     → public/*
-```
-
-### Target & Module
-
-- Target: ES2017
-- Module: esnext, bundler resolution (set by Next 16)
-- JSX: react-jsx (React 17+ transform)
-
-## Project Structure
-
-```
-app/               - Next.js 13+ App Router pages
-  (root)/          - Main site pages with root layout
-  (dyn)/           - Dynamic Notion-based content
-components/        - React components
-  UI/              - User interface components
-  MDX/             - MDX content components
-  Scripts/         - Analytics and scripts
-  Layouts/         - Layout components
-  Widgets/         - Reusable widgets
-lib/               - Utilities and external service integrations
-data/              - Static content (MDX blog posts, metadata)
-  blog/            - MDX blog post files
-public/            - Static assets (images, files, etc.)
-styles/            - Global CSS, Prism themes, KaTeX styles
-```
+- Offline lint + typecheck: `nix flake check`
+- Before committing, run `pnpm run lint`, `npx tsc --noEmit` and
+  `pnpm run build`, and check the change in a browser
 
 ## Naming Conventions
 
-### Files & Directories
-
 - **Components**: PascalCase (`WelcomeCard.tsx`, `PostPage.tsx`)
-- **Utilities**: camelCase (`blog.ts`, `spotify.ts`)
-- **Directories**: PascalCase for component folders, lowercase for utility folders
-- **Route Segments**: Next.js conventions (`[lang]`, `(root)`, `layout.tsx`, `page.tsx`)
-
-### Code
-
+- **Utilities**: camelCase (`blog.ts`, `postPictures.ts`)
 - **React Components**: PascalCase, default export
-- **Functions**: camelCase
-- **Types/Interfaces**: PascalCase
 - **Constants**: camelCase (not SCREAMING_SNAKE_CASE)
 - **Type suffix**: Use `type` keyword for aliases, `interface` for object shapes
 
 ## Import Style
 
-### Order (enforced by prettier-plugin-tailwindcss)
+### Order
 
 1. React/Next.js imports
 2. Third-party packages
 3. Path alias imports (`@/...`)
 4. Relative imports (`./`, `../`)
 5. Asset imports (images, styles)
-
-### Example
-
-```typescript
-import React from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { somePackage } from "some-package";
-import ComponentName from "@/components/UI/ComponentName";
-import { utilFunction } from "@/lib/utils";
-import helloPic from "@/public/img/face.png";
-```
-
-## Component Patterns
-
-### Server Components (default)
-
-- Use async/await for data fetching
-- No useState, useEffect, or browser APIs
-- Access file system, environment variables directly
-
-### Client Components
-
-- Add `"use client"` directive at top
-- Use for interactivity, hooks, browser APIs
-
-### Props & Types
-
-```typescript
-interface ComponentProps {
-  title: string;
-  description?: string; // optional
-  children?: React.ReactNode;
-}
-
-const Component = ({
-  title,
-  description = "default",
-}: ComponentProps) => {
-  // implementation
-};
-
-export default Component;
-```
 
 ## Styling with Tailwind
 
@@ -215,73 +73,36 @@ export default Component;
   styling in `styles/frost/code.css` and `prism-gruvbox.css`. These
   files are copied unchanged from the `frost` skill; do not edit them
   here. `styles/globals.css` only imports them.
-- Use Tailwind utility classes for one-off layout/spacing
-- Colors: semantic tokens only (`text-ink-muted`, `bg-canvas`,
-  `border-rule`, `bg-accent`, ...); Tailwind's default palette is
-  emptied, so an undeclared color generates no CSS
+- Tailwind's default palette is emptied, so an undeclared color
+  class silently generates no CSS
 - Custom fonts: `font-title` (Lato), `font-article` (Fira Sans, then Noto Sans SC), `font-mono` (JetBrains Mono)
-- Responsive: mobile-first (`sm:`, `md:`, `lg:`)
 - Dark mode: follows the system (`prefers-color-scheme`) through the
   tokens alone; there is no theme switch. Never write `dark:`.
   Third-party renderers that take a theme prop (Notion, giscus) read
   it from `useColorScheme()` in `lib/useColorScheme.ts`
 
-## Error Handling
-
-- Use try/catch for async operations
-- Throw errors with descriptive messages
-- Return `undefined` or `null` for missing data (not errors)
-- Use optional chaining for potentially undefined values
-
-```typescript
-export function getBlogPost(slug: string): BlogPost | undefined {
-  const all = getAllBlogPosts();
-  return all.find(p => p.slug === slug) ?? undefined;
-}
-```
-
 ## Content Management
 
-### MDX Blog Posts
-
-- Each `data/blog/<slug>/` directory holds one post.
-- Put shared `publishDate`, optional `featured`, and localized `en` / `zh` entries (title, summary, optional series) in `metadata.yaml`.
-- Write each available translation in `en.md` or `zh.md` without frontmatter. Both support MDX components.
-- Store local images and diagrams in the post's `pics/` directory and reference them as `pics/name.png`.
-- Access via `lib/blog.ts`: `getAllBlogPosts()`, `getBlogPost(slug, lang)`
-
-### Notion Integration
-
-- Dynamic content in `app/(dyn)/` routes
-- Uses `react-notion-x` for rendering
+See "Writing a post" in `README.md` for the post format.
 
 ## Common Gotchas
 
-1. **No `any` types**: ESLint will error on explicit `any`
-2. **Image optimization**: Always use `next/image` for images
-3. **Font loading**: Fonts configured in `app/(root)/layout.tsx`
-4. **Path aliases**: Use `@/` imports, not relative paths across directories
-5. **Caching**: Blog posts are parsed once and cached in memory by
-   `lib/blog.ts`
-6. **Date handling**: `publishDate` is date-only; pre-2022 posts are
+1. **Image optimization**: Always use `next/image` for images
+2. **Font loading**: Fonts are configured in `lib/fonts.ts`
+3. **Path aliases**: Use `@/` imports, not relative paths across directories
+4. **Caching**: `lib/blog.ts` caches parsed posts in production only;
+   development reads them again on every call
+5. **Date handling**: `publishDate` is date-only; pre-2022 posts are
    Beijing time, later posts Chicago time
-7. **pnpm config**: Dependency `overrides` / `onlyBuiltDependencies` live in
+6. **pnpm config**: Dependency `overrides` / `onlyBuiltDependencies` live in
    `pnpm-workspace.yaml` (pnpm 10), not the deprecated `pnpm` field in
    `package.json`.
-8. **Nix deps hash**: After changing `pnpm-lock.yaml`, regenerate the hash in
-   `nix/packages/pnpm-deps.nix` or `nix flake check` will fail.
-9. **`next-env.d.ts`**: Tracked on purpose (it provides the image module
+7. **`next-env.d.ts`**: Tracked on purpose (it provides the image module
    types `tsc --noEmit` needs on a fresh checkout and in the Nix
    typecheck). `next dev` / `next build` rewrite its routes import; don't
    commit that churn.
-
-## Before Committing
-
-1. Run `pnpm run lint` to catch issues
-2. Verify TypeScript: `npx tsc --noEmit`
-3. Test in browser with `pnpm run dev`
-4. Ensure build succeeds: `pnpm run build`
-5. Or run all checks at once: `nix flake check`
+8. **Null checks are off**: `strictNullChecks` is disabled, so `tsc` does
+   not report missing null handling.
 
 ## Design rules (Frost)
 
