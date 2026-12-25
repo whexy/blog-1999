@@ -11,11 +11,8 @@ export type Language = (typeof locales)[number];
 
 export const defaultLocale: Language = "en";
 
-export function isLocale(value: unknown): value is Language {
-  return (
-    typeof value === "string" &&
-    (locales as readonly string[]).includes(value)
-  );
+export function isLocale(value: string): value is Language {
+  return (locales as readonly string[]).includes(value);
 }
 
 /** Site-relative path of a post in a given language. */

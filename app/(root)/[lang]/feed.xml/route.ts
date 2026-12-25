@@ -1,6 +1,5 @@
-import { notFound } from "next/navigation";
 import { blogFeed } from "@/lib/feed";
-import { isLocale, locales } from "@/lib/site";
+import { locales, type Language } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -10,9 +9,8 @@ export function generateStaticParams() {
 
 export async function GET(
   _request: Request,
-  { params }: { params: Promise<{ lang: string }> },
+  { params }: { params: Promise<{ lang: Language }> },
 ) {
   const { lang } = await params;
-  if (!isLocale(lang)) notFound();
   return blogFeed(lang);
 }

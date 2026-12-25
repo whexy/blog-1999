@@ -15,7 +15,7 @@ import {
   getSeriesPosts,
 } from "@/lib/blog";
 import { extractHeadings } from "@/lib/toc";
-import { feedTypes, isLocale, postPath } from "@/lib/site";
+import { feedTypes, postPath, type Language } from "@/lib/site";
 import { compile, run } from "@mdx-js/mdx";
 import * as runtime from "react/jsx-runtime";
 
@@ -28,7 +28,6 @@ import remarkUnwrapImages from "remark-unwrap-images";
 import remarkMath from "remark-math";
 import { remarkTypst } from "@/lib/remark-typst";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 
 const Comment = dynamic(() => import("@/components/UI/Blog/Comment"));
 const JumpTable = dynamic(
@@ -41,14 +40,12 @@ const fallbackNote = {
 } as const;
 
 interface PageProps {
-  params: Promise<{ lang: string; slug: string }>;
+  params: Promise<{ lang: Language; slug: string }>;
 }
 
 export default async function LanguagePost({ params }: PageProps) {
   const { lang, slug } = await params;
-  if (!isLocale(lang)) notFound();
   const post = getBlogPost(slug, lang);
-  if (!post) notFound();
 
   // Compile and render MDX content
   const compiled = await compile(post.content, {
@@ -151,9 +148,7 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { lang, slug } = await params;
-  if (!isLocale(lang)) notFound();
   const post = getBlogPost(slug, lang);
-  if (!post) notFound();
 
   const languages = Object.fromEntries(
     getAvailableLanguages(slug).map(l => [l, postPath(l, slug)]),

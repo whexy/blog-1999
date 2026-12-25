@@ -9,9 +9,8 @@ import { fontVariables } from "@/lib/fonts";
 import {
   baseMetadata,
   baseViewport,
-  defaultLocale,
-  isLocale,
   locales,
+  type Language,
 } from "@/lib/site";
 
 // The root layout for the blog lives under [lang] so that <html lang>
@@ -21,10 +20,9 @@ export default async function RootLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: Promise<{ lang: string }>;
+  params: Promise<{ lang: Language }>;
 }) {
-  const { lang: param } = await params;
-  const lang = isLocale(param) ? param : defaultLocale;
+  const { lang } = await params;
 
   return (
     <html lang={lang} className={fontVariables}>
