@@ -56,7 +56,7 @@ Berkeley 版本的 Unix (BSD) 在 1980 年代初引入了 `vfork()` 系统调用
   如果这种情况发生，它将在父子进程之间创建死锁，因为父进程被挂起
   直到子进程调用了 `exec()` 或 `exit()`。结果，父子进程都会挂起。
   我发现这很有趣，因为我在用 Rust 编写异步程序时遇到了同样的问题。
-  看我的文章 [异步互斥锁](http://whexy.com/posts/asynchronous/)。
+  看我的文章 [异步互斥锁](/zh/posts/asynchronous)。
 </Callout>
 
 #### posix_spawn()

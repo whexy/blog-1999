@@ -48,7 +48,7 @@ One more thing before we dive in: the Hypervisor Framework is all C APIs, so we 
 
 | Project                                                                                           | Description                                                | Apple Silicon Support |
 | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | --------------------- |
-| [saurvs/hypervisor-rs](https://github.com/saurvs/hypervisor-rs)                                   | Early Rust bindings for Hypervisor Framework               | ❌                    |
+| [sauravsc/hypervisor-rs](https://github.com/sauravsc/hypervisor-rs)                               | Early Rust bindings for Hypervisor Framework               | ✅                    |
 | [Impalabs/applevisor](https://github.com/Impalabs/applevisor)                                     | Rust bindings specifically for Apple Silicon               | ✅                    |
 | [marysaka/ahv](https://github.com/marysaka/ahv)                                                   | Another set of Apple Silicon Hypervisor bindings           | ✅                    |
 | [RWTH-OS/xhypervisor](https://github.com/RWTH-OS/xhypervisor)                                     | Fork of ancient `hypervisor-rs`, updated for Apple Silicon | ✅                    |

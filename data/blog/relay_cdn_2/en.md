@@ -1,4 +1,4 @@
-In the previous blog, I introduced a solution for implementing network traffic relay using CDN: [Self-host Relay Service with CDN](https://www.whexy.com/posts/relay_cdn). We encapsulate TCP and UDP traffic in Websocket channels and forward them to relay servers through CDN.
+In the previous blog, I introduced a solution for implementing network traffic relay using CDN: [Self-host Relay Service with CDN](/en/posts/relay_cdn). We encapsulate TCP and UDP traffic in Websocket channels and forward them to relay servers through CDN.
 
 Using CDN to forward traffic makes it impossible for monitoring third parties to determine the real address of relay servers, increasing the difficulty for censors to block them. Such security features have motivated more and more users to use similar methods to bypass internet censorship. For example, [Trojan project documentation](https://p4gefau1t.github.io/trojan-go/advance/websocket/) recommends using Websocket for CDN forwarding. Mainstream proxy software has also added support for Websocket channels.
 
@@ -86,7 +86,7 @@ This blog's opening mentioned: CDN service providers typically deploy multiple d
 
 Comrades, we're at revolution's eve. Now, people with ideals are investing in next-generation Web technology development. Behind clouds are countless stars. By then, what exciting blocking and breakthrough games will there be? I can't wait to see them.
 
-[^1]: [Google Shuts Down Domain Fronting, Affecting Anti-Censorship Tools](https://www.solidot.org/story?sid=56211). Solidot.
+[^1]: [Google Shuts Down Domain Fronting, Affecting Anti-Censorship Tools](https://web.archive.org/web/20221002155517/https://www.solidot.org/story?sid=56211). Solidot.
 
 [^2]: [South Korea is Censoring the Internet by Snooping on SNI Traffic](https://www.bleepingcomputer.com/news/security/south-korea-is-censoring-the-internet-by-snooping-on-sni-traffic/). Bleeping Computer. 2019
 

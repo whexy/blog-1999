@@ -10,7 +10,7 @@ A basic `asm` statement has the following syntax:
 asm asm-qualifiers ( Assembler Instructions );
 ```
 
-For example, in [PMU settings](https://www.notion.so/PMU-settings-a48f59bad9f741c7ac1d94dcca3800e1) , we want to read the system register `PMCR_EL0`, to make sure whether the PMU is set up successfully. The corresponding assembler instruction is `MRS x0, PMCR_EL0`. In the C code, we can write:
+For example, in PMU settings, we want to read the system register `PMCR_EL0`, to make sure whether the PMU is set up successfully. The corresponding assembler instruction is `MRS x0, PMCR_EL0`. In the C code, we can write:
 
 ```c
 asm ("mrs x0, PMCR_EL0");

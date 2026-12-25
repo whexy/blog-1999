@@ -29,7 +29,7 @@ Through these steps, I discovered that `sshd` indeed accepted the key, but encou
 
 ## Permission Requirements for authorized_keys
 
-In most online posts, people mention setting `authorized_keys` to 600 permissions, but few mention ACL permission requirements. In fact, on my own [proxmox virtual machine](/posts/proxmox), I've never had issues even when setting `authorized_keys` to 777 permissions.
+In most online posts, people mention setting `authorized_keys` to 600 permissions, but few mention ACL permission requirements. In fact, on my own [proxmox virtual machine](/en/posts/proxmox), I've never had issues even when setting `authorized_keys` to 777 permissions.
 
 I consulted the `authorized_keys` [documentation](http://man.he.net/man5/authorized_keys) to understand the specific permission requirements for this file.
 

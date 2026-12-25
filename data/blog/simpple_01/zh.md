@@ -47,7 +47,7 @@ ARM 架构比 x86 要干净和现代得多。在 ARM 芯片上实现 VMM 要容�
 
 | 项目                                                                                              | 描述                                                 | Apple Silicon 支持 |
 | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------ |
-| [saurvs/hypervisor-rs](https://github.com/saurvs/hypervisor-rs)                                   | 虚拟化框架的早期 Rust 绑定                           | ❌                 |
+| [sauravsc/hypervisor-rs](https://github.com/sauravsc/hypervisor-rs)                               | 虚拟化框架的早期 Rust 绑定                           | ✅                 |
 | [Impalabs/applevisor](https://github.com/Impalabs/applevisor)                                     | 专门为 Apple Silicon 设计的 Rust 绑定                | ✅                 |
 | [marysaka/ahv](https://github.com/marysaka/ahv)                                                   | 另一套 Apple Silicon 虚拟化绑定                      | ✅                 |
 | [RWTH-OS/xhypervisor](https://github.com/RWTH-OS/xhypervisor)                                     | 古老的 `hypervisor-rs` 的分支，为 Apple Silicon 更新 | ✅                 |

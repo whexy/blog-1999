@@ -10,7 +10,7 @@
 docker run -d --cpus=1.5 --memory=3.5g whexy/fuzztest:latest
 ```
 
-我使用 [BandFuzz](https://fuzz.band/)，这是一个协作模糊测试框架，如果任务崩溃，它可以智能地恢复模糊测试任务。然而，当容器的内存使用超过 3.5GB 时，我遇到了一个重大问题。Linux 内存不足 (OOM) 杀手会终止整个容器，包括我重要的自动恢复守护进程。
+我使用 [BandFuzz](https://github.com/whexy/BandFuzz)，这是一个协作模糊测试框架，如果任务崩溃，它可以智能地恢复模糊测试任务。然而，当容器的内存使用超过 3.5GB 时，我遇到了一个重大问题。Linux 内存不足 (OOM) 杀手会终止整个容器，包括我重要的自动恢复守护进程。
 
 ## 挑战
 

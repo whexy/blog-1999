@@ -26,7 +26,7 @@
 
 ## authorized_keys 的权限要求
 
-在网上的帖子中，大多数人都提到了将 `authorized_keys` 设置成 600 权限，但却很少有人提及到 ACL 权限的要求。其实我在自己的 [proxmox 虚拟机](/posts/proxmox) 里将 `authorized_keys` 设置成 777 权限都没有出现过问题。
+在网上的帖子中，大多数人都提到了将 `authorized_keys` 设置成 600 权限，但却很少有人提及到 ACL 权限的要求。其实我在自己的 [proxmox 虚拟机](/zh/posts/proxmox) 里将 `authorized_keys` 设置成 777 权限都没有出现过问题。
 
 我查阅了 `authorized_keys` 的[文档](http://man.he.net/man5/authorized_keys)，了解这个文件具体的权限要求。
 

@@ -8,7 +8,7 @@ I hope this testing website can help solve these two problems.
 
 ## Demo
 
-**Platform URL: http://ac.whexy.com**
+**Platform URL: `http://ac.whexy.com`**
 
 <Dialog>
   Due to significantly reducing assignment difficulty as requested by
