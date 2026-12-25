@@ -2,6 +2,8 @@ import "../../styles/globals.css";
 import "../../styles/frost/prism-gruvbox.css";
 import "katex/dist/katex.min.css";
 import "./notion.css";
+// core styles shared by all of react-notion-x (required)
+import "react-notion-x/src/styles.css";
 import React from "react";
 import Footer from "@/components/UI/Website/Footer";
 import Header from "@/components/UI/Website/Header";
@@ -20,7 +22,7 @@ export default function RootLayout({
         <Analytics />
         <Header />
         <main className="text-ink min-h-[80vh] bg-white">
-          <div className="mx-auto box-border flex w-full max-w-175 flex-col">
+          <div className="mx-auto flex max-w-175 flex-col">
             {children}
           </div>
         </main>

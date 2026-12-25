@@ -8,12 +8,7 @@
 
 /* Notion */
 :root {
-  --notion-font:
-    var(--font-fira), var(--font-lato), var(--font-notosans),
-    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
-    sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-    "Segoe UI Symbol", "Noto Color Emoji" !important;
+  --notion-font: --theme(--font-sans) !important;
 }
 
 /*
@@ -90,9 +85,4 @@
 
 .notion-page-title-text {
   @apply !text-pretty;
-}
-
-/* fix list title duplication*/
-.notion-list-item-title {
-  @apply !hidden;
 }
