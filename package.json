@@ -24,6 +24,7 @@
     "date-fns": "^4.4.0",
     "image-size": "^2.0.4",
     "js-yaml": "^4.3.2",
+    "katex": "0.18.4",
     "mdast-util-mdx-jsx": "^3.2.0",
     "msemoji": "^1.2.1",
     "next": "^16.5.3",
