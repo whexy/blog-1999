@@ -45,7 +45,6 @@ package-lock.json
 
 /tools
 .vscode
-.vercel
 .open-next
 .cloudflare
 dist
