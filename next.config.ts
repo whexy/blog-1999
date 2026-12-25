@@ -54,6 +54,23 @@ const config: NextConfig = {
   },
   reactStrictMode: true,
   experimental: { globalNotFound: true },
+  // Next.js sends pages and link prefetches with only s-maxage and
+  // stale-while-revalidate, so a browser may reuse a stored copy after
+  // a release has removed the scripts and styles it names. The server
+  // caches do not read this header. /notion-img sets its own policy.
+  async headers() {
+    return [
+      {
+        source: "/:path((?!_next/|notion-img).*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, must-revalidate",
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
