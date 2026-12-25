@@ -15,7 +15,7 @@ import {
   getBlogPost,
   getSeriesPosts,
 } from "@/lib/blog";
-import { extractHeadings } from "@/lib/toc";
+import { rehypeHeadings, type Heading } from "@/lib/toc";
 import { feedTypes, postPath, type Language } from "@/lib/site";
 import { evaluate } from "@mdx-js/mdx";
 import * as runtime from "react/jsx-runtime";
@@ -42,9 +42,16 @@ export default async function LanguagePost({ params }: PageProps) {
   const { lang, slug } = await params;
   const post = getBlogPost(slug, lang);
 
+  const headings: Heading[] = [];
   const { default: MDXContent } = await evaluate(post.content, {
     ...runtime,
-    rehypePlugins: [rehypeCodeTitles, rehypePrism, rehypeKatex],
+    rehypePlugins: [
+      // Before KaTeX, which repeats a formula's text in its output.
+      [rehypeHeadings, headings],
+      rehypeCodeTitles,
+      rehypePrism,
+      rehypeKatex,
+    ],
     remarkPlugins: [
       remarkTypst,
       remarkGfm,
@@ -54,7 +61,6 @@ export default async function LanguagePost({ params }: PageProps) {
   });
 
   const postLang = post.metadata.lang;
-  const headings = extractHeadings(post.content);
   const seriesPosts = post.metadata.series
     ? getSeriesPosts(post.metadata.series, postLang).map(p => ({
         slug: p.slug,
