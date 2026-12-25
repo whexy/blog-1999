@@ -1,30 +1,39 @@
 import Image from "next/image";
-import twemoji from "msemoji";
 
 interface TwemojiProps {
   emoji: string;
 }
 
-// msemoji has no flag artwork and returns flags as plain text.
+// The artwork below has no flags, so each flag needs its own file.
 const flags: Record<string, string> = {
   "🇩🇪": "/img/flag-de.svg",
 };
 
-const Twemoji = ({ emoji }: TwemojiProps) =>
-  flags[emoji] ? (
-    <span className="not-prose">
+const artwork =
+  "https://raw.githubusercontent.com/zDaleZ/msemoji/main/src/Color";
+
+// Files are named by code point. Only joined emoji (U+200D) keep the
+// variation selector U+FE0F in the name.
+const codePoints = (emoji: string) =>
+  Array.from(
+    emoji.includes("\u200D") ? emoji : emoji.replaceAll("\uFE0F", ""),
+    char => char.codePointAt(0).toString(16),
+  ).join("-");
+
+const Twemoji = ({ emoji }: TwemojiProps) => (
+  <span className="not-prose">
+    {flags[emoji] ? (
       <Image src={flags[emoji]} alt={emoji} width={96} height={58} />
-    </span>
-  ) : (
-    <span
-      className="not-prose"
-      dangerouslySetInnerHTML={{
-        __html: twemoji.parse(emoji, {
-          folder: "Color",
-          ext: ".svg",
-        }) as unknown as string,
-      }}
-    />
-  );
+    ) : (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        draggable={false}
+        alt={emoji}
+        src={`${artwork}/${codePoints(emoji)}.svg`}
+        loading="lazy"
+      />
+    )}
+  </span>
+);
 
 export default Twemoji;
