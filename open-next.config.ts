@@ -11,7 +11,7 @@ const regional = withRegionalCache(
     set: async () => {},
     delete: async () => {},
   },
-  { mode: "long-lived", defaultLongLivedTtlSec: 600 },
+  { mode: "long-lived" },
 );
 
 export default defineCloudflareConfig({
