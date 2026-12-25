@@ -55,6 +55,7 @@ const Series = ({
               <Link
                 key={slug}
                 href={postPath(lang, slug)}
+                aria-current={isActive ? "page" : undefined}
                 onClick={
                   isActive
                     ? undefined
