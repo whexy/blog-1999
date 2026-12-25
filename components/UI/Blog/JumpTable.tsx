@@ -31,13 +31,9 @@ export default function JumpTable({
   const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
-    if (headings.length === 0) return;
-
     const elements = headings
       .map(h => document.getElementById(h.id))
       .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0) return;
 
     // Not an IntersectionObserver: a jump (Home key, scrollbar drag)
     // can carry headings across its band between frames, which it
@@ -83,7 +79,6 @@ export default function JumpTable({
     ).matches;
     el.scrollIntoView({
       behavior: reduceMotion ? "auto" : "smooth",
-      block: "start",
     });
     history.replaceState(null, "", `#${id}`);
     setActiveId(id);

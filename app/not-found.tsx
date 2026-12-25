@@ -23,7 +23,7 @@ export default function NotFound() {
           {/* Terminal content with AAV1Player */}
           <div className="flex items-center justify-center bg-[#000] p-3 sm:p-5">
             <div className="aspect-square w-full max-w-[40vh]">
-              <AAV1Player url="/animation.aav1" fps={24} />
+              <AAV1Player url="/animation.aav1" />
             </div>
           </div>
         </div>

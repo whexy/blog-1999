@@ -1,22 +1,9 @@
-import * as React from "react";
-import { SVGProps, memo } from "react";
+import type { SVGProps } from "react";
 
 const SvgComponent = (props: SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    fill="none"
-    viewBox="0 0 1080 1080"
-    {...props}>
+  <svg fill="none" viewBox="0 0 1080 1080" {...props}>
     <defs>
-      <filter
-        id="a"
-        x="-20%"
-        y="-20%"
-        width="140%"
-        height="140%"
-        filterUnits="objectBoundingBox"
-        primitiveUnits="userSpaceOnUse"
-        colorInterpolationFilters="linearRGB">
+      <filter id="a" x="-20%" y="-20%" width="140%" height="140%">
         <feMorphology
           operator="dilate"
           radius="20 20"
@@ -87,5 +74,4 @@ const SvgComponent = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const Memo = memo(SvgComponent);
-export default Memo;
+export default SvgComponent;

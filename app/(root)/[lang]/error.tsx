@@ -1,20 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 import Avatar from "@/components/UI/Graphic/icons/Avatar";
 import Depth3D from "@/components/UI/Animation/Depth3D";
 
 interface ErrorPageProps {
-  error: Error & { digest?: string };
   retry: () => void;
 }
 
-export default function ErrorPage({ error, retry }: ErrorPageProps) {
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
-
+export default function ErrorPage({ retry }: ErrorPageProps) {
   return (
     <div className="mt-[25vh] select-none">
       <Depth3D hardness={20}>

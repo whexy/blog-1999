@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegments } from "next/navigation";
 import { track } from "@/lib/analytics";
-import { isLocale, locales, type Language } from "@/lib/site";
+import { locales, type Language } from "@/lib/site";
 
 const labels: Record<Language, string> = {
   en: "English",
@@ -24,11 +24,7 @@ interface LanguageSwitcherProps {
 export default function LanguageSwitcher({
   lang,
 }: LanguageSwitcherProps) {
-  const pathname = usePathname() ?? "/";
-  const segments = pathname.split("/");
-  const rest = isLocale(segments[1])
-    ? segments.slice(2).join("/")
-    : segments.slice(1).join("/");
+  const rest = useSelectedLayoutSegments().join("/");
   const pathFor = (l: Language) => (rest ? `/${l}/${rest}` : `/${l}`);
 
   return (
