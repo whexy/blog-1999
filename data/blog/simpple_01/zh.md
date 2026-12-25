@@ -152,7 +152,7 @@ codesign --sign - --entitlements entitlements.plist ${BINARY_PATH}
 
 当然不是！好吧，其实我*可以*做到——在本科时一门荒唐的嵌入式开发课程的期末考试中我确实不得不这样做。但对于这些例子，我只是使用了这个[在线汇编器](https://shell-storm.org/online/Online-Assembler-and-Disassembler)来生成载荷。只要确保你选择"AArch64"就可以了。
 
-但我们绝对不想每次想测试新东西时都复制粘贴载荷。那会很快变得无聊。所以让我介绍我的最好朋友：[Keystone](https://www.keystone-engine.org/)。Keystone 是一个轻量级汇编器，可以为我们生成载荷而无需所有手工操作。最棒的部分？你可以直接从你的 Rust 程序中调用它。所以让我们直接将它集成到我们的 VMM 中，让我们的生活更轻松。
+但我们绝对不想每次想测试新东西时都复制粘贴载荷。那会很快变得无聊。所以让我介绍我的最好朋友：[Keystone](https://github.com/keystone-engine/keystone)。Keystone 是一个轻量级汇编器，可以为我们生成载荷而无需所有手工操作。最棒的部分？你可以直接从你的 Rust 程序中调用它。所以让我们直接将它集成到我们的 VMM 中，让我们的生活更轻松。
 
 ```rust
 use keystone_engine::{Arch, Keystone, Mode};

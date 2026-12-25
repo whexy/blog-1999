@@ -154,7 +154,7 @@ The previous examples work like a charm, but you're probably wondering—how the
 
 Of course not! Well, okay, I _could_ do it—I actually had to for the final exam in a ridiculous embedded development course back in undergrad. But for these examples, I just used this [online assembler](https://shell-storm.org/online/Online-Assembler-and-Disassembler) to generate the payloads. Just make sure you select "AArch64" and you're good to go.
 
-But we definitely don't want to be copy-pasting payloads every single time we want to test something new. That gets old fast. So let me introduce you to my best friend: [Keystone](https://www.keystone-engine.org/). Keystone is a lightweight assembler that can generate payloads for us without all the manual hassle. The best part? You can call it directly from your Rust program. So let's just integrate it right into our VMM and make our lives easier.
+But we definitely don't want to be copy-pasting payloads every single time we want to test something new. That gets old fast. So let me introduce you to my best friend: [Keystone](https://github.com/keystone-engine/keystone). Keystone is a lightweight assembler that can generate payloads for us without all the manual hassle. The best part? You can call it directly from your Rust program. So let's just integrate it right into our VMM and make our lives easier.
 
 ```rust
 use keystone_engine::{Arch, Keystone, Mode};
