@@ -38,18 +38,6 @@ const mapImageUrl = (url: string | undefined, block: Block) => {
     : "/notion-img?url=" + encodeURIComponent(mapped);
 };
 
-// react-notion-x passes className ("notion-page-link", ...),
-// style, etc.; forward everything to next/link.
-const NotionPageLink = ({
-  href,
-  children,
-  ...rest
-}: React.ComponentProps<typeof Link>) => (
-  <Link href={href} {...rest}>
-    {children}
-  </Link>
-);
-
 const renderCreatedTime = ({ block }: { block: Block }) => (
   <NotionTime timestamp={block.created_time} />
 );
@@ -74,7 +62,7 @@ export default function NotionClientRenderer(props: RenderProps) {
         Code,
         Collection,
         Equation,
-        PageLink: NotionPageLink,
+        PageLink: Link,
         propertyCreatedTimeValue: renderCreatedTime,
         propertyLastEditedTimeValue: renderLastEditedTime,
       }}
