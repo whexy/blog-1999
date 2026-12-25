@@ -34,9 +34,9 @@ Working on projects online was actually quite interesting. We forced ourselves t
 ORM was an extra credit item. But actually, for databases with complex table relationships like ticketing systems, I personally don't advocate excessive ORM usage.
 
 <Callout icon="🤔" title="When Not to Use ORM">
-  {`ORM is originally intended as a translation layer to facilitate converting "data" in databases into "objects" in OO languages. Because OO languages have very powerful capabilities for handling "objects," ORM can shine in backend projects.\r\n\r\n
+  ORM is originally intended as a translation layer to facilitate converting "data" in databases into "objects" in OO languages. Because OO languages have very powerful capabilities for handling "objects," ORM can shine in backend projects.
+
 However, ORM is not a silver bullet. When query complexity is very high, the mental burden of ORM far exceeds writing SQL statements directly. Due to the opaque nature of ORM translation, code debugging or architecture adjustments become very difficult.
-`}
 </Callout>
 
 For example, in the train ticket availability query process, the logic we need to implement in one query includes:

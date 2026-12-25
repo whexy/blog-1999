@@ -14,4 +14,5 @@ After that, in Sakai site "Resources" functions, you can see the "Upload-Downloa
 ## WebDAV Connection and Usage
 
 Taking macOS operating system as an example. Press shortcut `⌘+K` in "Finder", then input the WebDAV address shown on Sakai. In the login page that appears, input your student ID and the password you changed earlier. You can then open Sakai content as a folder.
+
 ![](pics/GLI9zeFc7rWfOhb.jpg)

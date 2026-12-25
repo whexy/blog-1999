@@ -106,8 +106,8 @@ Next.js's approach is to first render an HTML on the server and pass it to users
 [Tailwind CSS](https://tailwindcss.com/) greatly facilitates web style development. It simplifies tedious CSS stylesheets into several simple properties. For example, to implement a Flex dynamic layout centering a box:
 
 <div>
-  <div className="not-prose flex items-center justify-center border-y-2 border-gray-300/20">
-    <div className="h-[40px] w-[40px] bg-gradient-to-br from-blue-400 to-teal-500 " />
+  <div className="not-prose flex items-center justify-center border-y-2 border-line">
+    <div className="h-[40px] w-[40px] bg-gradient-to-br from-blue-500 to-cyan-600" />
   </div>
 </div>
 
