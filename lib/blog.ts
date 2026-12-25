@@ -21,9 +21,6 @@ export type BlogPost = {
   content: string;
 };
 
-const blogPostDir = "data/blog";
-const isProduction = process.env.NODE_ENV === "production";
-
 /**
  * Turn a calendar date (`YYYY-MM-DD`) into a publish instant.
  *
@@ -66,16 +63,11 @@ type PostMetadata = {
 function readPost(dir: string, slug: string): BlogPost[] {
   const folder = path.join(dir, slug);
   const file = path.join(folder, "metadata.yaml");
-  let meta: PostMetadata;
-  try {
-    // Keep date-only scalars as calendar strings until parseDate applies the post's timezone.
-    meta = load(fs.readFileSync(file, "utf8"), {
-      schema: CORE_SCHEMA,
-      filename: file,
-    });
-  } catch (error) {
-    throw new Error(`Cannot read ${file}`, { cause: error });
-  }
+  // Keep date-only scalars as calendar strings until parseDate applies the post's timezone.
+  const meta: PostMetadata = load(fs.readFileSync(file, "utf8"), {
+    schema: CORE_SCHEMA,
+    filename: file,
+  });
 
   const publishDate = parseDate(meta?.publishDate, file);
   if (
@@ -128,7 +120,7 @@ let cache: BlogPost[] | undefined;
 
 export function getAllBlogPosts(): BlogPost[] {
   if (cache) return cache;
-  const dir = path.join(process.cwd(), blogPostDir);
+  const dir = path.join(process.cwd(), "data/blog");
   const posts = fs
     .readdirSync(dir, { withFileTypes: true })
     .filter(
@@ -137,8 +129,8 @@ export function getAllBlogPosts(): BlogPost[] {
     .flatMap(entry => readPost(dir, entry.name))
     .sort(comparePosts);
 
-  // Nested edits do not update the parent directory's mtime.
-  if (isProduction) cache = posts;
+  // Development reads posts again so that edits show up.
+  if (process.env.NODE_ENV === "production") cache = posts;
   return posts;
 }
 
@@ -158,12 +150,9 @@ export function getBlogPost(
 }
 
 export function getAvailableLanguages(slug: string): Language[] {
-  const all = getAllBlogPosts();
-  const langs = new Set<Language>();
-  for (const p of all) {
-    if (p.slug === slug) langs.add(p.metadata.lang);
-  }
-  return [...langs];
+  return getAllBlogPosts()
+    .filter(p => p.slug === slug)
+    .map(p => p.metadata.lang);
 }
 
 /** Posts of a series in one language, oldest first. */

@@ -24,15 +24,8 @@ export function pictureDir(slug: string) {
 }
 
 export function postPicture(slug: string, src: string) {
-  const name = decodeURIComponent(
-    src.replace(/^\.\//, "").replace(/^pics\//, ""),
-  );
-  if (
-    path.basename(name) !== name ||
-    !name ||
-    name === "." ||
-    name === ".."
-  ) {
+  const name = decodeURIComponent(src.replace(/^pics\//, ""));
+  if (path.basename(name) !== name || !name) {
     throw new Error(
       `Expected a picture in ${slug}/pics, received "${src}"`,
     );
