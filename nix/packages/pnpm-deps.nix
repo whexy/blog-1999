@@ -23,5 +23,5 @@ pkgs.fetchPnpmDeps {
   pname = "blog-1999";
   pnpm = pkgs.pnpm_10;
   fetcherVersion = 4;
-  hash = "sha256-SLloMZwf8w8CD4dZzceYggYkYdM/M/Te53eacsklhiI=";
+  hash = "sha256-4rACQ8tNSZ4d5YJMOZrzuWW1gjtYOYkhsAkfbzZ8+dM=";
 }

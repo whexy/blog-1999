@@ -6,7 +6,6 @@
 // enforces. The exclusions below are deliberate, not deferred work.
 import tseslint from "typescript-eslint";
 import { plugin as shadcn } from "@shadcn/lint";
-import next from "@next/eslint-plugin-next";
 
 export default tseslint.config(
   {
@@ -24,12 +23,7 @@ export default tseslint.config(
     languageOptions: {
       parser: tseslint.parser,
     },
-    // @next/next is registered without rules so the source's inline
-    // eslint-disable comments resolve to a known rule in this config too.
-    // Those directives serve eslint.config.mjs, where the rule is active, so
-    // this audit must not report them as unused.
-    plugins: { shadcn, "@next/next": next },
-    linterOptions: { reportUnusedDisableDirectives: "off" },
+    plugins: { shadcn },
     settings: {
       shadcn: {
         note: "See the Design rules (Frost) section of AGENTS.md.",
