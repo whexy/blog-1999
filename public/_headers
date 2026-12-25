@@ -1,0 +1,4 @@
+# Static files have fixed names and are revalidated by default. Only
+# these names change with their content.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
