@@ -46,7 +46,9 @@ jobs:
     environment:
       name: Production
       url: https://www.whexy.com
-    concurrency: production
+    concurrency:
+      group: production
+      queue: max
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v8
@@ -62,6 +64,15 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           : "${CLOUDFLARE_API_TOKEN:?Set the Production environment secret to enable publishing}"
+          # Builds finish out of order, so only the tip of main may publish.
+          # A re-run skips this check: that is how to roll back.
+          if [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then
+            main=$(git ls-remote --exit-code "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" refs/heads/main)
+            if [ "${main%%[[:space:]]*}" != "$GITHUB_SHA" ]; then
+              echo "::notice::Not published: $GITHUB_SHA is no longer the tip of main."
+              exit 0
+            fi
+          fi
           WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/upload.json" \
             npx --yes --ignore-scripts cf@1.1.0 workers versions create --prebuilt --tag "${GITHUB_SHA:0:12}"
           versions=$(jq -ce 'select(.version_id) | [{version_id, percentage: 100}]' "$RUNNER_TEMP/upload.json")

@@ -62,7 +62,7 @@ Omit `featured` to leave the post out of Selected Writing.
 
 ## Deployment
 
-GitHub Actions builds the Next.js site and checks the Worker bundle on pull requests and pushes to `main`. Pushes to `main` publish the checked bundle to the `blog-1999` Worker. Both `whexy.com` and `www.whexy.com` are Worker custom domains.
+GitHub Actions builds the Next.js site and checks the Worker bundle on pull requests and pushes to `main`. Pushes to `main` publish the checked bundle to the `blog-1999` Worker, unless a newer commit has reached `main` by then. To roll back, choose "Re-run all jobs" on the run of an older commit. Both `whexy.com` and `www.whexy.com` are Worker custom domains.
 
 Configure the GitHub `Production` environment with the `CLOUDFLARE_ACCOUNT_ID` variable and a `CLOUDFLARE_API_TOKEN` secret with Individual Workers Editor access to `blog-1999`. CI publishes versions only. To change domains, update `cloudflare.config.ts` and run `pnpm dlx cf@1.1.0 workers triggers deploy --prebuilt` after building, using credentials with Workers Routes Write for the zone.
 
