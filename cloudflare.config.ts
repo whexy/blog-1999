@@ -4,8 +4,6 @@ export default defineConfig({
   worker: {
     name: "blog-1999",
     domains: ["whexy.com", "www.whexy.com"],
-    workersDev: false,
-    previewUrls: false,
     compatibilityDate: "2026-12-08",
     compatibilityFlags: [
       "nodejs_compat",
