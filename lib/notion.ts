@@ -3,16 +3,7 @@ import { NotionAPI } from "notion-client";
 import type { ExtendedRecordMap } from "notion-types";
 import { getBlockValue, parsePageId } from "notion-utils";
 
-// Notion blocks requests with the default Node.js User-Agent
-// (returns 403 Forbidden), so we send a browser UA instead.
-const notion = new NotionAPI({
-  ofetchOptions: {
-    headers: {
-      "User-Agent":
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-    },
-  },
-});
+const notion = new NotionAPI();
 
 /** Root page of the `/dyn` section. */
 export const rootPageId = "c7308a295d2b4a08929d8f6da207260c";
