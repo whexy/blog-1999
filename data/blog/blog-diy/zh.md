@@ -101,8 +101,8 @@ Next.js 的思路是，先在服务端渲染好一个 HTML 传递给用户，然
 [Tailwind CSS](https://tailwindcss.com/) 极大的方便了网页样式的开发。它将繁琐的 CSS 样式表简化为数个简单的属性。例如，如果要实现一个 Flex 动态布局将方框居中。
 
 <div>
-  <div className="not-prose flex items-center justify-center border-y-2 border-gray-300/20">
-    <div className="h-[40px] w-[40px] bg-gradient-to-br from-blue-400 to-teal-500 " />
+  <div className="not-prose flex items-center justify-center border-y-2 border-line">
+    <div className="h-[40px] w-[40px] bg-gradient-to-br from-blue-500 to-cyan-600" />
   </div>
 </div>
 

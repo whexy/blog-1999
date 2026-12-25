@@ -14,7 +14,7 @@
 
 先谋划一下开发的架构。尽管这个应用实在是太简单——简单到所有代码可以放在一个文件里，但是那样做并不是一个好的开始。
 
-SwiftUI 不同于往日的 UIKit，它并不主张 MVC(Model, View, Controller)的模型，而是主张 MVVM(Model, View, View Model)。也就是，并不存在一个 Controller 可以控制 View 的进行。**用 SwiftUI 就是戴着镣铐舞蹈。**它很强大，但不能用来随心所欲干所有的事。这点我深有体会。
+SwiftUI 不同于往日的 UIKit，它并不主张 MVC(Model, View, Controller)的模型，而是主张 MVVM(Model, View, View Model)。也就是，并不存在一个 Controller 可以控制 View 的进行。**用 SwiftUI 就是戴着镣铐舞蹈**。它很强大，但不能用来随心所欲干所有的事。这点我深有体会。
 
 Model 是对数据的抽象。在这个应用中，它应该被封装成校巴的时刻表。作为第一个 SwiftUI 应用，一切从简，我们就不去触碰数据管理（File System, Core Data, UserDefault, …）了，而是将所有运行时刻直接硬编码到代码中。
 
@@ -80,7 +80,7 @@ class Time: Comparable {
     var hour: Int
     var minute: Int
 
-    init(_
+    init(_ date: Date) {
         let calendar = Calendar.current
         let components = calendar.dateComponents([.hour, .minute], from: date)
         self.hour = components.hour!

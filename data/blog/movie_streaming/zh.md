@@ -23,13 +23,13 @@
 
 ![](pics/006tNc79gy1g4rk8ga3u8j31sa0qowin.jpg)
 
-Suggestion : Clinet 模式连接 WiFi，AP 模式放送信号。这样配置最简单。\*
+Suggestion : Clinet 模式连接 WiFi，AP 模式放送信号。这样配置最简单。
 
 ## STEP2 磁盘挂载和映射
 
 这步挺简单的，插上硬盘，设置一下挂载。
 
-路由器装了 OpenWRT 的 WEB 管理器 LuCI~~（就中间的 u 是小写的，我一直以为是 lucl，没想到其实是 luci）~~，随便配置一下就行了。
+路由器装了 OpenWRT 的 WEB 管理器 LuCI ~~（就中间的 u 是小写的，我一直以为是 lucl，没想到其实是 luci）~~，随便配置一下就行了。
 
 ![](pics/006tNc79gy1g4rk9pn97jj31qe0jan0v.jpg)
 

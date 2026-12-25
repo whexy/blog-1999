@@ -26,7 +26,7 @@ Forking 是在 Linux 中创建进程的方式。尽管多年来 fork 已经改�
 
 进程池技术是一个简单直接的解决方案。它在程序初始化时创建几个空进程，在进程变得过大之前，然后在需要时将任务分配给进程执行。执行完成后，进程被回收到池中以供使用。[^1]
 
-<Diagram src="pics/pool.svg" alt="Thread Pool" />
+<Diagram src="pics/pool.svg" alt="进程池" />
 
 **限制**
 
@@ -39,13 +39,13 @@ Forking 是在 Linux 中创建进程的方式。尽管多年来 fork 已经改�
 
 当使用 `exec()` 启动其他进程时，我们知道 `fork()` 中的复制是不必要的，因为子进程立即被替换为新进程。那么它到底复制了什么呢？最突出的部分是**页表**。页表是 Linux 为实现 COW 必须复制的部分。它记录特定内存地址中的数据是否已被修改。
 
-<Diagram src="pics/fork.svg" alt="Thread Pool" />
+<Diagram src="pics/fork.svg" alt="fork()" />
 
 #### vfork()
 
 Berkeley 版本的 Unix (BSD) 在 1980 年代初引入了 `vfork()` 系统调用。`vfork(2)` 不会将父进程复制到子进程。两个进程共享父进程的虚拟地址空间；父进程被挂起直到子进程退出或调用 `exec()` [^2]
 
-<Diagram src="pics/vfork.svg" alt="Thread Pool" />
+<Diagram src="pics/vfork.svg" alt="vfork()" />
 
 <Callout icon="🤔" title="死锁">
   人们发现当应用程序有多个线程运行时，`vfork()` 可能引入新问题：死锁。

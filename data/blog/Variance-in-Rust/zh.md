@@ -28,7 +28,7 @@ fn main() {
 
 ## 型变（Variance）
 
-你可能在许多其他编程语言中理解型变。编程中有三种类型的型变，分别称为**协变（covariance）**、**逆变（contra-variance）**和**不变（invariance）**。
+你可能在许多其他编程语言中理解型变。编程中有三种类型的型变，分别称为**协变**（covariance）、**逆变**（contra-variance）和**不变**（invariance）。
 
 ### 协变
 
