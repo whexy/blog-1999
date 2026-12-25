@@ -1,6 +1,6 @@
 import "../../../styles/globals.css";
 import "../../../styles/frost/prism-gruvbox.css";
-import "../../../styles/katex/katex.css";
+import "katex/dist/katex.min.css";
 import React from "react";
 import Footer from "@/components/UI/Website/Footer";
 import Header from "@/components/UI/Website/Header";

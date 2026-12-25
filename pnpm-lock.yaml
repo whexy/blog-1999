@@ -41,6 +41,9 @@ importers:
       js-yaml:
         specifier: ^4.3.2
         version: 4.3.2
+      katex:
+        specifier: 0.18.4
+        version: 0.18.4
       mdast-util-mdx-jsx:
         specifier: ^3.2.0
         version: 3.2.0

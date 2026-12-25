@@ -1,4 +1,5 @@
 import "../../styles/globals.css";
+import "katex/dist/katex.min.css";
 import "./notion.css";
 import React from "react";
 import Footer from "@/components/UI/Website/Footer";
