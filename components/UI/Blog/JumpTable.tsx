@@ -21,8 +21,7 @@ const labels = {
  *
  * Renders as a fixed sidebar in the right gutter of the centered
  * 720px article column, so it never shifts the article. Hidden below
- * the `xl` breakpoint, where there isn't room for a gutter. Tracks
- * the active section on scroll and smooth-scrolls on click.
+ * the `xl` breakpoint, where there isn't room for a gutter.
  */
 export default function JumpTable({
   headings,

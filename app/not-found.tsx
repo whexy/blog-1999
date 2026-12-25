@@ -6,9 +6,7 @@ export default function NotFound() {
   return (
     <div className="bg-canvas flex min-h-screen items-center justify-center p-5">
       <div className="w-full max-w-4xl">
-        {/* Terminal window */}
         <div className="mb-10 overflow-hidden rounded-lg border border-[#333] bg-[#1a1a1a] shadow-[0_4px_6px_rgba(0,0,0,0.3)]">
-          {/* Terminal header with window controls */}
           <div className="flex items-center gap-3 border-b border-[#1a1a1a] bg-gradient-to-b from-[#3c3c3c] to-[#2b2b2b] px-3 py-2.5">
             <div className="flex gap-1.5">
               <span className="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
@@ -20,7 +18,6 @@ export default function NotFound() {
             </div>
           </div>
 
-          {/* Terminal content with AAV1Player */}
           <div className="flex items-center justify-center bg-[#000] p-3 sm:p-5">
             <div className="aspect-square w-full max-w-[40vh]">
               <AAV1Player url="/animation.aav1" />
@@ -28,7 +25,6 @@ export default function NotFound() {
           </div>
         </div>
 
-        {/* 404 Message */}
         <div className="text-center">
           <h1 className="text-ink mb-4 text-5xl font-bold sm:text-7xl">
             404

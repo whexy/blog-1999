@@ -16,7 +16,6 @@ const Callout = ({ icon, title, children }: CalloutProps) => {
         </span>
       )}
 
-      {/* Glassy container */}
       <div className="glass-card z-10 rounded-2xl px-4 py-2 backdrop-blur-sm sm:px-8">
         {title && (
           <p className="not-prose my-1 font-sans text-base font-semibold md:text-lg">

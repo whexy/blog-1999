@@ -1,6 +1,3 @@
-// Loading the analytics script for the website.
-// Currently using Umami(https://github.com/umami-software/umami) for analytics.
-
 import Script from "next/script";
 import OutboundLinkTracker from "@/components/Scripts/OutboundLinkTracker";
 import { siteHostnames } from "@/components/Scripts/siteHostnames";

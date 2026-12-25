@@ -5,12 +5,7 @@ import { useSpring, animated } from "@react-spring/web";
 const trans = (x, y, s) =>
   `perspective(1000px) rotateX(${x}deg) rotateY(${y}deg) scale(${s})`;
 
-/**
- * A component that applies a 3D depth effect to its children based on mouse movement.
- * @param {React.ReactNode} children - The children to apply the effect to.
- * @param {number} [hardness=20] - The hardness of the effect. Higher values make the effect less pronounced.
- * @returns {JSX.Element} - The component.
- */
+/** Tilts its children toward the mouse; a higher hardness tilts less. */
 const Depth3D = ({
   children,
   hardness = 20,
