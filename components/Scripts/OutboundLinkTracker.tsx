@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { siteHostnames } from "@/components/Scripts/siteHostnames";
 import { track } from "@/lib/analytics";
 
 /**
@@ -17,6 +18,7 @@ export default function OutboundLinkTracker() {
       const url = new URL(a.href);
       if (!url.protocol.startsWith("http")) return;
       if (url.host === location.host) return;
+      if (siteHostnames.includes(url.hostname)) return;
       track(
         a.relList.contains("me") ? "profile-click" : "outbound-click",
         { url: a.href, domain: url.hostname },

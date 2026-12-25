@@ -3,7 +3,7 @@
 
 import Script from "next/script";
 import OutboundLinkTracker from "@/components/Scripts/OutboundLinkTracker";
-import { siteUrl } from "@/lib/site";
+import { siteHostnames } from "@/components/Scripts/siteHostnames";
 
 export default function Analytics() {
   const websiteId = process.env.NEXT_PUBLIC_UMAMI_TRACKID;
@@ -16,8 +16,7 @@ export default function Analytics() {
       <Script
         strategy="afterInteractive"
         data-website-id={websiteId}
-        // Both production hostnames serve the same Worker.
-        data-domains={`${new URL(siteUrl).hostname},whexy.com`}
+        data-domains={siteHostnames.join(",")}
         // The table of contents rewrites the hash on every click, which
         // the tracker would otherwise record as a pageview of
         // `/posts/slug#heading`.
