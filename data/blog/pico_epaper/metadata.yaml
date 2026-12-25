@@ -1,5 +1,4 @@
 publishDate: 2025-02-10
-cat: Projects
 en:
   title: Driving WaveShare E-Paper Display with a Raspberry Pi Pico in MicroPython
   summary: Using a Raspberry Pi Pico to drive a Waveshare E-Paper display.
