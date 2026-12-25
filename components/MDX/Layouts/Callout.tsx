@@ -28,12 +28,12 @@ const Callout = ({ pic, icon, title, children }: CalloutProps) => {
         <div className="py-1 sm:px-4">
           {title && (
             <div className="not-prose">
-              <p className="my-1 font-sans text-base font-semibold md:mt-4 md:-mb-2 md:text-lg">
+              <p className="my-1 font-sans text-base font-semibold md:text-lg">
                 {title}
               </p>
             </div>
           )}
-          <div className="prose-sm md:prose relative z-10 max-w-none">
+          <div className="prose-sm md:prose relative z-10 max-w-none *:first:mt-0 *:last:mb-0">
             {children}
           </div>
         </div>
