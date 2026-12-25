@@ -31,13 +31,6 @@ export const getBilibiliData = async (
     const response = await fetch(
       `${viewEndpoint}${encodeURIComponent(bvid)}`,
       {
-        // The API rejects obviously non-browser clients (-412).
-        headers: {
-          "User-Agent":
-            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 " +
-            "(KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-          Referer: "https://www.bilibili.com/",
-        },
         // MDX embeds are generated only at build time on Workers.
         cache: "force-cache",
       },
