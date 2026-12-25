@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-export type ColorScheme = "light" | "dark";
+type ColorScheme = "light" | "dark";
 
 const darkQuery = "(prefers-color-scheme: dark)";
 

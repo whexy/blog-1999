@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 /** Canonical origin of the site (no trailing slash). */
 export const siteUrl = "https://www.whexy.com";
 
-export const siteName = "Whexy";
+const siteName = "Whexy";
 
 export const locales = ["en", "zh"] as const;
 
@@ -16,11 +16,6 @@ export function isLocale(value: unknown): value is Language {
     typeof value === "string" &&
     (locales as readonly string[]).includes(value)
   );
-}
-
-/** The other supported language. */
-export function otherLocale(lang: Language): Language {
-  return lang === "en" ? "zh" : "en";
 }
 
 /** Site-relative path of a post in a given language. */

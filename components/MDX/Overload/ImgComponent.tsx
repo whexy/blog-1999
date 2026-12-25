@@ -21,23 +21,6 @@ const ImgComponent = ({
   src = "",
   alt = "",
 }: ImgComponentProps) => {
-  // Remote images: we can't size them at build time and their host
-  // may not be in next.config's remotePatterns, so render as-is.
-  if (/^https?:\/\//i.test(src)) {
-    return (
-      <div className="not-prose break-inside-avoid-page">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          className="mx-auto h-auto max-w-full rounded-lg"
-        />
-        <Caption alt={alt} />
-      </div>
-    );
-  }
-
   const { file, url } = postPicture(postSlug, src);
   const { width, height } = sizeOf(readFileSync(file));
 

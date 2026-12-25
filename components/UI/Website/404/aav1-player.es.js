@@ -481,4 +481,3 @@ function q({ url: h, fps: e, width: t, height: r }) {
 export {
   q as AAV1Player
 };
-//# sourceMappingURL=aav1-player.es.js.map

@@ -17,7 +17,7 @@ declare global {
  * event name alone, so each outcome worth a goal has its own name;
  * properties feed funnel step filters and the event breakdown.
  */
-export interface AnalyticsEvents {
+interface AnalyticsEvents {
   /** The reader scrolled to the end of a post's body. */
   "post-read": { slug: string; lang: Language };
   /**

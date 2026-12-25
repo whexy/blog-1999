@@ -13,7 +13,6 @@ import Bilibili from "@/components/MDX/Extern/Bilibili";
 
 // Special Components
 import Depth3D from "@/components/UI/Animation/Depth3D";
-import Twemoji from "@/components/UI/Graphic/Twemoji";
 
 import { createSlugger } from "@/lib/slug";
 
@@ -28,7 +27,6 @@ const staticComponents = {
   GithubRepo,
   Bilibili,
   AnimatedFancyCard: Depth3D,
-  Twemoji,
 };
 
 /**

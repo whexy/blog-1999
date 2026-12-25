@@ -40,33 +40,20 @@ const QuoteComponent = ({
         {/* Citation section */}
         {cite && (
           <div className="border-rule/50 relative mt-6 ml-8 border-l-2 pl-4">
-            {url ? (
-              <a
-                href={url}
-                className="group block transition-all duration-200 hover:translate-x-1"
-                target="_blank"
-                rel="noopener noreferrer">
-                <div className="text-ink-subtle group-hover:text-ink-glass text-sm font-semibold transition-colors">
-                  — {cite}
-                </div>
-                {subcite && (
-                  <div className="text-ink-muted group-hover:text-ink-subtle mt-0.5 text-sm transition-colors">
-                    {subcite}
-                  </div>
-                )}
-              </a>
-            ) : (
-              <div>
-                <div className="text-ink-subtle text-sm font-semibold">
-                  — {cite}
-                </div>
-                {subcite && (
-                  <div className="text-ink-muted mt-0.5 text-sm">
-                    {subcite}
-                  </div>
-                )}
+            <a
+              href={url}
+              className="group block transition-all duration-200 hover:translate-x-1"
+              target="_blank"
+              rel="noopener noreferrer">
+              <div className="text-ink-subtle group-hover:text-ink-glass text-sm font-semibold transition-colors">
+                — {cite}
               </div>
-            )}
+              {subcite && (
+                <div className="text-ink-muted group-hover:text-ink-subtle mt-0.5 text-sm transition-colors">
+                  {subcite}
+                </div>
+              )}
+            </a>
           </div>
         )}
 
