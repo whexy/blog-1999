@@ -5,8 +5,6 @@ import { useSpring, animated } from "@react-spring/web";
 const trans = (x, y, s) =>
   `perspective(1000px) rotateX(${x}deg) rotateY(${y}deg) scale(${s})`;
 
-import React from "react";
-
 /**
  * A component that applies a 3D depth effect to its children based on mouse movement.
  * @param {React.ReactNode} children - The children to apply the effect to.
@@ -26,18 +24,16 @@ const Depth3D = ({
     0.96,
   ];
 
-  const ref = React.useRef(null);
   const [props, api] = useSpring(() => ({
     xys: [0, 0, 1],
   }));
 
   return (
     <animated.div
-      ref={ref}
       style={{ transform: props.xys.to(trans) }}
-      onMouseMove={({ clientX: x, clientY: y }) =>
+      onMouseMove={({ currentTarget, clientX: x, clientY: y }) =>
         api.start({
-          xys: calc(x, y, ref.current.getBoundingClientRect()),
+          xys: calc(x, y, currentTarget.getBoundingClientRect()),
         })
       }
       onMouseLeave={() => api.start({ xys: [0, 0, 1] })}>

@@ -1,7 +1,8 @@
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import Prose from "@/components/Layouts/Prose";
 import ReadTracker from "@/components/Scripts/ReadTracker";
+import Comment from "@/components/UI/Blog/Comment";
+import JumpTable from "@/components/UI/Blog/JumpTable";
 import License from "@/components/UI/Blog/License";
 import Series from "@/components/UI/Blog/Series";
 import WelcomeCard from "@/components/UI/Homepage/WelcomeCard";
@@ -16,7 +17,7 @@ import {
 } from "@/lib/blog";
 import { extractHeadings } from "@/lib/toc";
 import { feedTypes, postPath, type Language } from "@/lib/site";
-import { compile, run } from "@mdx-js/mdx";
+import { evaluate } from "@mdx-js/mdx";
 import * as runtime from "react/jsx-runtime";
 
 // rehype and remark plugins
@@ -28,11 +29,6 @@ import remarkUnwrapImages from "remark-unwrap-images";
 import remarkMath from "remark-math";
 import { remarkTypst } from "@/lib/remark-typst";
 import type { Metadata } from "next";
-
-const Comment = dynamic(() => import("@/components/UI/Blog/Comment"));
-const JumpTable = dynamic(
-  () => import("@/components/UI/Blog/JumpTable"),
-);
 
 const fallbackNote = {
   en: "This post is only available in Chinese.",
@@ -48,13 +44,9 @@ export default async function LanguagePost({ params }: PageProps) {
   const post = getBlogPost(slug, lang);
 
   // Compile and render MDX content
-  const compiled = await compile(post.content, {
-    outputFormat: "function-body",
-    rehypePlugins: [
-      rehypeCodeTitles,
-      rehypePrism as unknown,
-      rehypeKatex as unknown,
-    ],
+  const { default: MDXContent } = await evaluate(post.content, {
+    ...runtime,
+    rehypePlugins: [rehypeCodeTitles, rehypePrism, rehypeKatex],
     remarkPlugins: [
       remarkTypst,
       remarkGfm,
@@ -62,8 +54,6 @@ export default async function LanguagePost({ params }: PageProps) {
       remarkUnwrapImages,
     ],
   });
-
-  const { default: MDXContent } = await run(compiled, runtime);
 
   const postLang = post.metadata.lang;
   const headings = extractHeadings(post.content);
@@ -167,14 +157,9 @@ export async function generateMetadata({
       locale: post.metadata.lang === "zh" ? "zh_CN" : "en_US",
       url: postPath(post.metadata.lang, slug),
       title: post.metadata.title,
-      description: post.metadata.summary,
       publishedTime: post.metadata.publishDate,
       authors: [metadata.author.name],
     },
-    twitter: {
-      card: "summary",
-      site: metadata.author.twitter,
-      description: post.metadata.summary,
-    },
+    twitter: { site: metadata.author.twitter },
   };
 }

@@ -1,8 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { defaultLocale, isLocale, type Language } from "@/lib/site";
+import { defaultLocale, type Language } from "@/lib/site";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 interface HeaderProps {
@@ -14,19 +11,7 @@ interface HeaderProps {
 }
 
 const Header = ({ lang }: HeaderProps) => {
-  const pathname = usePathname() ?? "/";
-  const segments = pathname.split("/");
   const homeLang = lang ?? defaultLocale;
-
-  // Path with any locale prefix removed, e.g. "/posts/fork".
-  const rest = isLocale(segments[1])
-    ? `/${segments.slice(2).join("/")}`
-    : pathname;
-
-  const isNotionPage = rest === "/dyn" || rest.startsWith("/dyn/");
-  const isBlogPage =
-    !isNotionPage &&
-    (rest === "/" || rest === "/posts" || rest.startsWith("/posts/"));
 
   return (
     <header className="header-bar border-rule border-b print:hidden">
@@ -39,14 +24,14 @@ const Header = ({ lang }: HeaderProps) => {
         <nav className="order-last flex w-full gap-6 pb-1 sm:order-none sm:mr-auto sm:w-auto sm:pb-0">
           <Link
             href={`/${homeLang}`}
-            aria-current={isBlogPage ? "true" : undefined}
-            className={`nav-link ${isBlogPage ? "nav-link-active" : ""}`}>
+            aria-current={lang ? "true" : undefined}
+            className={`nav-link ${lang ? "nav-link-active" : ""}`}>
             {lang === "zh" ? "博客" : "Blog"}
           </Link>
           <Link
             href="/dyn"
-            aria-current={isNotionPage ? "true" : undefined}
-            className={`nav-link ${isNotionPage ? "nav-link-active" : ""}`}>
+            aria-current={lang ? undefined : "true"}
+            className={`nav-link ${lang ? "" : "nav-link-active"}`}>
             Notion
           </Link>
           <Link

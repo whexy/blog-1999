@@ -1,24 +1,15 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 
 interface GlobalErrorProps {
-  error: Error & { digest?: string };
   retry: () => void;
 }
 
 // Last-resort boundary for errors thrown by a root layout. It
 // replaces the whole document, so it must render <html> and <body>
 // and cannot rely on the site stylesheet.
-export default function GlobalError({
-  error,
-  retry,
-}: GlobalErrorProps) {
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
-
+export default function GlobalError({ retry }: GlobalErrorProps) {
   return (
     <html lang="en">
       <body
