@@ -61,11 +61,7 @@ export default tseslint.config(
   },
   {
     // Animated or per-instance transforms that cannot be static classes.
-    files: [
-      "components/UI/Animation/Depth3D.tsx",
-      "components/MDX/Layouts/Dialog.tsx",
-      "components/MDX/Layouts/Diagram.tsx",
-    ],
+    files: ["components/UI/Animation/Depth3D.tsx"],
     rules: { "shadcn/no-inline-styles": "off" },
   },
 );

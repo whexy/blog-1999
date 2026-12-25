@@ -30,7 +30,7 @@ export default async function RootLayout({
         <Analytics />
         <Header lang={lang} />
         <main className="bg-canvas text-ink min-h-[80vh]">
-          <div className="max-w-content mx-auto box-border flex w-full flex-col px-0 py-4 sm:px-4 sm:py-10">
+          <div className="max-w-content mx-auto py-4 sm:px-4 sm:py-10">
             {children}
           </div>
         </main>

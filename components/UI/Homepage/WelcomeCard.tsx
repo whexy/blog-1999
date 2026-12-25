@@ -32,7 +32,7 @@ export default function WelcomeCard({
         />
         <div>
           <NameTag
-            className={`font-title text-ink leading-tight font-bold tracking-tight ${showButtons ? "text-2xl sm:text-3xl" : "text-lg"}`}>
+            className={`font-title leading-tight font-bold tracking-tight ${showButtons ? "text-2xl sm:text-3xl" : "text-lg"}`}>
             Wenxuan
           </NameTag>
           <p

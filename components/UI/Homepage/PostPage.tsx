@@ -35,12 +35,12 @@ export default function PostsView({ lang }: { lang: Language }) {
             {fullDate.format(new Date(latest.metadata.date))}
           </time>
         </div>
-        <h2 className="font-title text-ink mt-2 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+        <h2 className="font-title mt-2 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
           <span className="border-accent/75 group-hover:bg-accent group-hover:text-on-accent border-b-4 transition-colors duration-150">
             {latest.metadata.title}
           </span>
         </h2>
-        <p className="font-article text-ink-soft mt-3 text-base leading-relaxed text-pretty sm:text-lg">
+        <p className="font-article text-ink-soft mt-3 leading-relaxed text-pretty sm:text-lg">
           {latest.metadata.summary}
         </p>
       </Link>
@@ -54,7 +54,7 @@ export default function PostsView({ lang }: { lang: Language }) {
               <li key={slug}>
                 <Link
                   href={postPath(lang, slug)}
-                  className="font-title text-ink hover:secondbg -mx-3 flex items-baseline justify-between gap-3 rounded-xl px-3 py-2.5 text-lg leading-snug font-bold transition-colors duration-150 sm:gap-4">
+                  className="font-title hover:secondbg -mx-3 flex items-baseline justify-between gap-3 rounded-xl px-3 py-2.5 text-lg leading-snug font-bold transition-colors duration-150 sm:gap-4">
                   <span className="text-balance max-sm:tracking-tight">
                     {metadata.title}
                   </span>
@@ -87,7 +87,7 @@ export default function PostsView({ lang }: { lang: Language }) {
                       href={postPath(lang, slug)}
                       className="hover:secondbg -mx-3 block rounded-xl px-3 py-3 transition-colors duration-150">
                       <div className="flex items-baseline justify-between gap-3 sm:gap-4">
-                        <h4 className="font-title text-ink text-base leading-snug font-bold text-balance">
+                        <h4 className="font-title leading-snug font-bold text-balance">
                           {metadata.title}
                         </h4>
                         <time

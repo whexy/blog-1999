@@ -78,46 +78,38 @@ export default async function LanguagePost({ params }: PageProps) {
       <div>
         <JumpTable headings={headings} lang={lang} />
         <WelcomeCard lang={lang} showButtons={false} />
-        <div>
-          <article
-            lang={postLang === lang ? undefined : postLang}
-            className="font-article pb-5 sm:pt-10">
-            <Prose>
-              {postLang !== lang && (
-                <p
-                  lang={lang}
-                  className="font-sans text-sm opacity-60">
-                  <Link href={postPath(postLang, post.slug)}>
-                    {fallbackNote[lang]}
-                  </Link>
-                </p>
-              )}
-              <h1>{post.metadata.title}</h1>
-              <div className="-mt-5 flex items-center justify-between pb-5 font-sans text-sm lg:text-base">
-                <div className="inline-flex items-center space-x-1">
-                  <div>{metadata.author.name} / </div>
-                  <time dateTime={post.metadata.date}>
-                    {new Date(post.metadata.date).toLocaleDateString(
-                      postLang,
-                      {
-                        dateStyle: "long",
-                        timeZone: "UTC",
-                      },
-                    )}
-                  </time>
-                </div>
-              </div>
-              {series}
-              <MDXContent components={createMDXComponents(slug)} />
-              <ReadTracker slug={post.slug} lang={postLang} />
-              {series}
-              <License />
-            </Prose>
-          </article>
-          <div className="pb-10">
-            <Comment slug={post.slug} lang={lang} />
-          </div>
-        </div>
+        <article
+          lang={postLang === lang ? undefined : postLang}
+          className="font-article pb-5 sm:pt-10">
+          <Prose>
+            {postLang !== lang && (
+              <p lang={lang} className="font-sans text-sm opacity-60">
+                <Link href={postPath(postLang, post.slug)}>
+                  {fallbackNote[lang]}
+                </Link>
+              </p>
+            )}
+            <h1>{post.metadata.title}</h1>
+            <div className="-mt-5 flex items-center space-x-1 pb-5 font-sans text-sm lg:text-base">
+              <div>{metadata.author.name} / </div>
+              <time dateTime={post.metadata.date}>
+                {new Date(post.metadata.date).toLocaleDateString(
+                  postLang,
+                  {
+                    dateStyle: "long",
+                    timeZone: "UTC",
+                  },
+                )}
+              </time>
+            </div>
+            {series}
+            <MDXContent components={createMDXComponents(slug)} />
+            <ReadTracker slug={post.slug} lang={postLang} />
+            {series}
+            <License />
+          </Prose>
+        </article>
+        <Comment slug={post.slug} lang={lang} />
       </div>
     </>
   );

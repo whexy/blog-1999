@@ -11,9 +11,9 @@ export default function NotFound() {
           {/* Terminal header with window controls */}
           <div className="flex items-center gap-3 border-b border-[#1a1a1a] bg-gradient-to-b from-[#3c3c3c] to-[#2b2b2b] px-3 py-2.5">
             <div className="flex gap-1.5">
-              <span className="inline-block h-3 w-3 rounded-full bg-[#ff5f57]"></span>
-              <span className="inline-block h-3 w-3 rounded-full bg-[#ffbd2e]"></span>
-              <span className="inline-block h-3 w-3 rounded-full bg-[#28ca42]"></span>
+              <span className="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
+              <span className="h-3 w-3 rounded-full bg-[#ffbd2e]"></span>
+              <span className="h-3 w-3 rounded-full bg-[#28ca42]"></span>
             </div>
             <div className="mr-15 flex-1 text-center font-mono text-xs text-[#999]">
               Terminal
