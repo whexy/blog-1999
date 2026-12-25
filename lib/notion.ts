@@ -5,7 +5,7 @@ import { getBlockValue, parsePageId } from "notion-utils";
 
 // Notion blocks requests with the default Node.js User-Agent
 // (returns 403 Forbidden), so we send a browser UA instead.
-export const notion = new NotionAPI({
+const notion = new NotionAPI({
   ofetchOptions: {
     headers: {
       "User-Agent":
@@ -16,6 +16,9 @@ export const notion = new NotionAPI({
 
 /** Root page of the `/dyn` section. */
 export const rootPageId = "c7308a295d2b4a08929d8f6da207260c";
+
+/** Workspace of `rootPageId`; the two change together. */
+const siteSpaceId = "cc133c14-f99b-42b7-95f1-962df99ac82a";
 
 // Editor bookkeeping that react-notion-x never reads. It is close to
 // half of a page's data, and every cached view parses and sends it.
@@ -43,15 +46,10 @@ function withoutUnusedFields(
   return recordMap;
 }
 
-/**
- * Fetches a Notion page, deduplicated per request so that
- * `generateMetadata` and the page component share one fetch
- * (notion-client uses ofetch, which Next.js does not dedupe).
- */
-export const getPage = cache(
-  async (pageId: string): Promise<ExtendedRecordMap> =>
-    withoutUnusedFields(await notion.getPage(pageId)),
-);
+export const getPage = async (
+  pageId: string,
+): Promise<ExtendedRecordMap> =>
+  withoutUnusedFields(await notion.getPage(pageId));
 
 // notion-client reports a missing or private page as a plain Error,
 // and Notion rejects an impossible id with 400 ValidationError.
@@ -64,19 +62,16 @@ function isMissingPage(error: unknown): boolean {
   );
 }
 
-const getSpaceId = (
-  recordMap: ExtendedRecordMap,
-  pageId: string,
-): string | undefined =>
-  getBlockValue(recordMap.block[pageId])?.space_id;
-
 /**
  * Fetches a page only if it belongs to the site's Notion
- * workspace (same `space_id` as the root page). Returns
- * `undefined` for malformed ids and for missing or foreign pages,
- * so arbitrary public Notion pages cannot be rendered under this
- * domain. Network/API errors are thrown: a cached 404 would hide
- * an existing page.
+ * workspace. Returns `undefined` for malformed ids and for missing
+ * or foreign pages, so arbitrary public Notion pages cannot be
+ * rendered under this domain. Network/API errors are thrown: a
+ * cached 404 would hide an existing page.
+ *
+ * Deduplicated per request so that `generateMetadata` and the page
+ * component share one fetch (notion-client uses ofetch, which
+ * Next.js does not dedupe).
  */
 export const getSitePage = cache(
   async (
@@ -85,23 +80,14 @@ export const getSitePage = cache(
     const pageId = parsePageId(rawPageId);
     if (!pageId) return undefined;
 
-    const [recordMap, rootRecordMap] = await Promise.all([
-      getPage(pageId).catch((error: unknown) => {
-        if (isMissingPage(error)) return undefined;
-        throw error;
-      }),
-      getPage(rootPageId),
-    ]);
-    if (!recordMap) return undefined;
-
-    const spaceId = getSpaceId(recordMap, pageId);
-    const rootSpaceId = getSpaceId(
-      rootRecordMap,
-      parsePageId(rootPageId),
-    );
-    if (!spaceId || !rootSpaceId || spaceId !== rootSpaceId) {
-      return undefined;
+    let recordMap: ExtendedRecordMap;
+    try {
+      recordMap = await getPage(pageId);
+    } catch (error) {
+      if (isMissingPage(error)) return undefined;
+      throw error;
     }
-    return recordMap;
+    const block = getBlockValue(recordMap.block[pageId]);
+    return block?.space_id === siteSpaceId ? recordMap : undefined;
   },
 );
