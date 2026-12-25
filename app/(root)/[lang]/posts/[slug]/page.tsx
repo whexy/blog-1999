@@ -136,6 +136,10 @@ export default async function LanguagePost({ params }: PageProps) {
   );
 }
 
+// The Worker has no data/blog to read, so unknown slugs must 404
+// without rendering.
+export const dynamicParams = false;
+
 // Every slug is generated for both languages (the parent layout
 // supplies `lang`); a post missing in one language falls back to the
 // other and points its canonical URL there.
