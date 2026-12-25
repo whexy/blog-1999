@@ -29,7 +29,7 @@ const Header = ({ lang }: HeaderProps) => {
     (rest === "/" || rest === "/posts" || rest.startsWith("/posts/"));
 
   return (
-    <header className="header-bar border-rule border-b bg-white print:hidden">
+    <header className="header-bar border-rule border-b print:hidden">
       <div className="max-w-content mx-auto flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-6 py-2 sm:px-4">
         <Link href={`/${homeLang}`} className="rounded-md">
           <div className="font-title text-2xl font-semibold text-black">
