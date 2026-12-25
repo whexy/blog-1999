@@ -94,7 +94,7 @@ See "Writing a post" in `README.md` for the post format.
    development reads them again on every call
 5. **Date handling**: `publishDate` is date-only; pre-2022 posts are
    Beijing time, later posts Chicago time
-6. **pnpm config**: Dependency `overrides` / `onlyBuiltDependencies` live in
+6. **pnpm config**: Dependency `overrides` live in
    `pnpm-workspace.yaml` (pnpm 10), not the deprecated `pnpm` field in
    `package.json`.
 7. **`next-env.d.ts`**: Tracked on purpose (it provides the image module
