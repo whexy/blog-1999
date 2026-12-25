@@ -20,8 +20,11 @@ declare global {
 export interface AnalyticsEvents {
   /** The reader scrolled to the end of a post's body. */
   "post-read": { slug: string; lang: Language };
-  /** A signed-in reader added a top-level comment. */
-  comment: { slug: string };
+  /**
+   * A post's top-level comment count rose while a signed-in reader had
+   * it open. The comment may be theirs or someone else's.
+   */
+  "comment-added": { slug: string };
   /** A link to another post in the series box. */
   "series-click": { series: string; to: string };
   "language-switch": { from: Language; to: Language };

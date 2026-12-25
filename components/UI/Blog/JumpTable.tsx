@@ -2,11 +2,19 @@
 
 import { useEffect, useState } from "react";
 
+import type { Language } from "@/lib/site";
 import type { Heading } from "@/lib/toc";
 
 interface JumpTableProps {
   headings: Heading[];
+  /** Language of the page, not of the post body. */
+  lang: Language;
 }
+
+const labels = {
+  en: { nav: "Table of contents", title: "On this page" },
+  zh: { nav: "目录", title: "本页目录" },
+} as const;
 
 /**
  * Wide-screen "jump table" (table of contents).
@@ -14,10 +22,12 @@ interface JumpTableProps {
  * Renders as a fixed sidebar in the right gutter of the centered
  * 720px article column, so it never shifts the article. Hidden below
  * the `xl` breakpoint, where there isn't room for a gutter. Tracks
- * the active section with an IntersectionObserver and smooth-scrolls
- * on click.
+ * the active section on scroll and smooth-scrolls on click.
  */
-export default function JumpTable({ headings }: JumpTableProps) {
+export default function JumpTable({
+  headings,
+  lang,
+}: JumpTableProps) {
   const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
@@ -29,43 +39,31 @@ export default function JumpTable({ headings }: JumpTableProps) {
 
     if (elements.length === 0) return;
 
-    const visible = new Set<string>();
+    // Not an IntersectionObserver: a jump (Home key, scrollbar drag)
+    // can carry headings across its band between frames, which it
+    // reports as no change.
+    const update = () => {
+      // The band starts below the sticky header.
+      const bandTop = 96;
+      const bandBottom = window.innerHeight * 0.3;
+      // The first heading in the band, else the last one above it.
+      let current = "";
+      for (const el of elements) {
+        const { top, bottom } = el.getBoundingClientRect();
+        if (top > bandBottom) break;
+        current = el.id;
+        if (bottom >= bandTop) break;
+      }
+      setActiveId(current);
+    };
 
-    const observer = new IntersectionObserver(
-      entries => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            visible.add(entry.target.id);
-          } else {
-            visible.delete(entry.target.id);
-          }
-        }
-
-        // Pick the first heading (in document order) that is
-        // currently visible; fall back to the last one scrolled past.
-        const firstVisible = headings.find(h => visible.has(h.id));
-        if (firstVisible) {
-          setActiveId(firstVisible.id);
-          return;
-        }
-
-        const scrollY = window.scrollY;
-        let current = "";
-        for (const el of elements) {
-          if (el.offsetTop - 100 <= scrollY) current = el.id;
-          else break;
-        }
-        if (current) setActiveId(current);
-      },
-      {
-        // Account for the sticky header at the top of the viewport.
-        rootMargin: "-96px 0px -70% 0px",
-        threshold: 0,
-      },
-    );
-
-    elements.forEach(el => observer.observe(el));
-    return () => observer.disconnect();
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [headings]);
 
   if (headings.length < 2) return null;
@@ -74,6 +72,8 @@ export default function JumpTable({ headings }: JumpTableProps) {
     e: React.MouseEvent<HTMLAnchorElement>,
     id: string,
   ) => {
+    // Leave new-tab, new-window and download clicks to the browser.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const el = document.getElementById(id);
     if (!el) return;
     e.preventDefault();
@@ -91,10 +91,10 @@ export default function JumpTable({ headings }: JumpTableProps) {
 
   return (
     <nav
-      aria-label="Table of contents"
+      aria-label={labels[lang].nav}
       className="fixed top-32 right-[max(1.5rem,calc((100vw-720px)/2-15rem))] z-10 hidden max-h-[70vh] w-56 overflow-y-auto font-sans xl:block">
       <p className="text-ink/40 mb-3 text-xs font-semibold tracking-wide uppercase">
-        On this page
+        {labels[lang].title}
       </p>
       <ul className="border-rule space-y-1 border-l">
         {headings.map(h => {

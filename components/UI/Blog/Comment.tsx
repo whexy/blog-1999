@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Giscus from "@giscus/react";
 import { track } from "@/lib/analytics";
+import type { Language } from "@/lib/site";
 import { useColorScheme } from "@/lib/useColorScheme";
 
 /** What the giscus iframe posts to this page. */
@@ -12,11 +13,18 @@ interface GiscusMessage {
   viewer?: { login: string };
 }
 
-const Comment = ({ slug }: { slug: string }) => {
+interface CommentProps {
+  slug: string;
+  /** Language of the page, not of the post body. */
+  lang: Language;
+}
+
+const Comment = ({ slug, lang }: CommentProps) => {
   const scheme = useColorScheme();
   // giscus has no "commented" message, but with emitMetadata it
-  // re-posts the discussion whenever it changes; a rise in the
-  // top-level count while signed in is the reader's own comment.
+  // re-posts the discussion whenever it changes. A rise in the
+  // top-level count may be anyone's comment: giscus also refetches on
+  // focus, and its messages do not name the author.
   // A signed-out reader's viewer is giscus's GitHub App
   // ("giscus[bot]"). Replies are not counted: totalReplyCount only
   // covers loaded pages and grows on "load more".
@@ -34,7 +42,7 @@ const Comment = ({ slug }: { slug: string }) => {
       const signedIn =
         message.viewer && !message.viewer.login.endsWith("[bot]");
       if (count !== undefined && total > count && signedIn) {
-        track("comment", { slug });
+        track("comment-added", { slug });
       }
       count = total;
     };
@@ -56,6 +64,7 @@ const Comment = ({ slug }: { slug: string }) => {
         // Transparent so the thread sits on the canvas, not on
         // giscus's own blue-black panel.
         theme={scheme === "dark" ? "transparent_dark" : "light"}
+        lang={lang === "zh" ? "zh-CN" : "en"}
         loading="lazy"
       />
     </div>

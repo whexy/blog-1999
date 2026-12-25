@@ -89,7 +89,7 @@ export default async function LanguagePost({ params }: PageProps) {
     <>
       <PageTop />
       <div>
-        <JumpTable headings={headings} />
+        <JumpTable headings={headings} lang={lang} />
         <WelcomeCard lang={lang} showButtons={false} />
         <div>
           <article
@@ -128,7 +128,7 @@ export default async function LanguagePost({ params }: PageProps) {
             </Prose>
           </article>
           <div className="pb-10">
-            <Comment slug={post.slug} />
+            <Comment slug={post.slug} lang={lang} />
           </div>
         </div>
       </div>
