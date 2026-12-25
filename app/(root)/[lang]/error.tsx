@@ -7,10 +7,10 @@ import Depth3D from "@/components/UI/Animation/Depth3D";
 
 interface ErrorPageProps {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }
 
-export default function ErrorPage({ error, reset }: ErrorPageProps) {
+export default function ErrorPage({ error, retry }: ErrorPageProps) {
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -32,7 +32,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
             <button
               type="button"
               className="btn-glass"
-              onClick={() => reset()}>
+              onClick={() => retry()}>
               Try again
             </button>
             <Link className="btn-solid" href="/">
